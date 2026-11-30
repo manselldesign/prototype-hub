@@ -523,10 +523,18 @@ A9_CSS = '''<style id="sidenav-a9">
        row, A7's value. */
     #sidenav a.sidenav-title { padding-bottom: 0; }
     #sidenav .sidenav-after-back > ul { padding-top: 20px; box-shadow: none; }
+    #sidenav a.sidenav-title,
+    #sidenav a.sidenav-title .sidenav-title-label { font-size: 18px; line-height: 24px; }
+    #sidenav ul a.sidenav-item.a8-head .sidenav-item-label { font-size: 16px; line-height: 24px; font-variation-settings: 'wght' 350, 'wdth' 100; }
+    #sidenav ul a.sidenav-item.a8-head .sidenav-item-label.is-current { font-variation-settings: 'wght' 600, 'wdth' 69; }
     /* Type and spacing so groups do not run together without lines
        (Jenn, 2026-11-30):
-       - Tried an 18px title and 16px headings; Jenn went back to A8's
-         sizes (title action/lg/strong 16/24, headings action/sm/strong 14/20).
+       - Menu title: action/xl/strong 18/24, weight 600. Same 24px line, so
+         the breadcrumbs stay centered on it.
+       - Headings (tier 2): action/lg/regular 16/24, weight 350, text/strong
+         (not bold; the size and darker color set them apart from the 14px
+         text/default pages under them). The current page still turns bold
+         crimson, as on every other row.
        - 20px from the title to the first heading (A7's value) and 20px
          between groups (tried 16, then 24). Inside a group stays 8px. */
     /* Every group: no rule, 20px to the next group (tried 16 and 24; 8px
@@ -538,6 +546,21 @@ A9_CSS = '''<style id="sidenav-a9">
   }
 </style>
 '''
+# A9 (2026-11-30, Jenn): the section menu pattern repeats at every depth, in
+# pairs of tiers: 1+2, 3+4, 5+6. A menu belongs to a page on an odd tier (1, 3,
+# 5); it lists that page's children as headings with their children under
+# them. Pages on the next tier, and pages two tiers down with nothing under
+# them, show the same menu. A page two tiers down WITH pages under it starts
+# its own menu. A8's Children-only menu is no longer used.
+A9_JS_SWAPS = [
+    (r'''    if (chain.length > 3 || (chain.length === 3 && hasKids(slug))) return null;
+    return chain[0];''',
+     r'''    // A9: menus come in pairs of tiers (1+2, 3+4, 5+6).
+    const t = chain.length;                    // tier of this page
+    if (t % 2 === 0) return chain[t - 2];      // even tier: its parent's menu
+    if (t === 1 || hasKids(slug)) return slug; // odd tier with pages: its own menu
+    return chain[t - 3];                       // odd tier, nothing under it: grandparent's menu'''),
+]
 
 CTAS = """
               <a data-nav href="#/admissions-visit" class="masthead-cta">
@@ -629,6 +652,10 @@ def build(name, src=None, c=False, c_js=None, extra_css=''):
     if name in ('a8', 'a9'):
         for old, new in A8_JS_SWAPS:
             assert s.count(old) == 1, 'A8: ' + old[:40]
+            s = s.replace(old, new)
+    if name == 'a9':
+        for old, new in A9_JS_SWAPS:
+            assert s.count(old) == 1, 'A9: ' + old[:40]
             s = s.replace(old, new)
     if extra_css:
         assert s.count('</body>') == 1
