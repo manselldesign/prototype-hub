@@ -109,7 +109,7 @@
     }
 
     main { padding-block: 48px 64px; }
-    main .wrap > *, .group > p, .group > .notes { max-width: var(--read); }
+    main .wrap > *, .group > p, .group > .notes, .pair > .notes { max-width: var(--read); }
     main .wrap > .group:not(.overview), main .wrap > .earlier { max-width: none; }
 
     .lede { margin: 0 0 48px; font-size: 18px; line-height: 28px; }
@@ -312,6 +312,20 @@
             <li>
               <h2><a href="https://manselldesign.github.io/prototype-hub/v1.3-bloomington/a7/#/" target="_blank" rel="noopener">A7 · Children · Bloomington IA</a></h2>
               <p>The side menu lists the pages under the current page.</p>
+            </li>
+          </ul>
+        </div>
+        <div class="pair" role="group" aria-labelledby="pair-a8">
+          <h3 class="pair-title" id="pair-a8">A8</h3>
+          <ul class="notes">
+            <li><strong>One menu per main section.</strong> It lists each page with its pages under it, so the menu stays the same while moving around the top of a section.</li>
+            <li><strong>Focused menu deeper in.</strong> A page that has its own pages (marked with a chevron) opens a menu of just those pages.</li>
+            <li><strong>Lines between groups.</strong> A line under the menu title and between groups shows which pages belong together.</li>
+          </ul>
+          <ul class="prototype-list">
+            <li>
+              <h2><a href="https://manselldesign.github.io/prototype-hub/v1.3-bloomington/a8/#/" target="_blank" rel="noopener">A8 · Section menu · Bloomington IA</a></h2>
+              <p>The side menu shows the whole section first, then only the pages under the current page once you go deeper. Shallow sections such as Research and Student Support never change.</p>
             </li>
           </ul>
         </div>

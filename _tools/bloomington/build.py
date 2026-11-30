@@ -355,6 +355,120 @@ A7_JS_SWAPS = [
     sidenav.innerHTML = isHome ? '' : renderSidenav(slug);"""),
 ]
 
+# ---------- A8 (2026-11-30) ----------
+# A7's side menu design with a different rule for WHICH menu shows:
+#   - On a main section (tier 1), on its pages (tier 2), and on tier 3 pages
+#     with nothing under them: one "section menu". Title = the main section;
+#     each tier 2 page is a bold heading with its tier 3 pages listed under it.
+#     The menu is the same on all of those pages, so it does not change while
+#     you move around the top of a section.
+#   - On a tier 3 page that has pages under it, and anywhere deeper: A7's
+#     Children menu (title = that page, its pages listed).
+# Shallow sections (Research, Student Support) only ever show the section menu.
+# In the section menu a chevron marks the tier 3 pages that open their own menu.
+A8_CSS = '''<style id="sidenav-a8">
+  /* A8 side menu (desktop only). A7's type, tightened and with rules
+     (Jenn, 2026-11-30). Applies to both A8 menus (section menu and Children
+     menu) so the title area does not shift when the menu changes.
+     Title: 12px under it, then a 1px border/default (#EDDDC4) rule, then
+     12px to the first row. Rows are 8px apart (A7: 12); each link's click
+     area reaches 4px above and below so neighbors meet and never overlap
+     (28px in all).
+     Section menu: tier 2 pages are headings, action/sm/strong 14/20 (weight
+     600, width 100), 8px above their list (12 until Jenn tightened it); rows body/xs/regular 14/20.
+     A 1px rule between groups with 12px above and below it, so it is clear
+     which pages belong to which heading. Rules are drawn inside the padding
+     (inset shadow) so everything stays on the 4px grid. No rule under the
+     last group. */
+  @media (min-width: 1024px) {
+    #sidenav a.sidenav-title { padding-bottom: 12px; }
+    #sidenav .sidenav-after-back > ul { gap: 8px; padding-top: 12px; box-shadow: inset 0 1px 0 #EDDDC4; }
+    #sidenav ul a.sidenav-item::before { inset: -4px 0; }
+    #sidenav .sidenav-after-back > ul.a8-list { gap: 0; }
+    #sidenav .a8-group { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; box-shadow: inset 0 1px 0 #EDDDC4; }
+    #sidenav .a8-group:first-child { padding-top: 0; box-shadow: none; }
+    #sidenav .a8-group:last-child { padding-bottom: 0; }
+    /* 2026-11-30 (Jenn): pages under a heading are indented 8px. */
+    #sidenav ul.a8-sub { list-style: none; margin: 0; padding: 0 0 0 8px; display: flex; flex-direction: column; gap: 8px; }
+    #sidenav ul.a8-sub > li::after { display: none; }
+    #sidenav ul a.sidenav-item.a8-head .sidenav-item-label,
+    #sidenav ul a.sidenav-item.a8-head .sidenav-item-label.is-current { font-variation-settings: 'wght' 600, 'wdth' 100; }
+  }
+</style>
+'''
+A8_JS_SWAPS = [
+    # which menu a page gets
+    (r"""
+  function renderSidenav(slug) {
+    if (slug === HOME) return '';
+""",
+     r"""
+  /* A8: the main section whose section menu this page shows, or null when
+     the page shows a Children menu instead (a tier 3 page with pages under
+     it, or anything deeper). */
+  function a8Section(slug) {
+    if (slug === HOME || !PAGES[slug]) return null;
+    const chain = [slug];
+    while (PAGES[chain[0]].p && PAGES[chain[0]].p !== HOME) chain.unshift(PAGES[chain[0]].p);
+    if (chain.length > 3 || (chain.length === 3 && hasKids(slug))) return null;
+    return chain[0];
+  }
+  function a8Row(c, slug, head) {
+    const current = c === slug;
+    const kids = !head && hasKids(c);
+    return (
+      `<a data-nav href="${href(c)}"${current ? ' aria-current="page"' : ''} ` +
+      `class="sidenav-item${head ? ' a8-head' : ''}${kids ? ' has-subpages' : ''} ${current ? 'text-crimson' : 'text-ink'}">` +
+      `<span class="sidenav-item-label t18 whitespace-normal${current ? ' is-current' : ''}">${esc(PAGES[c].l)}</span>` +
+      (kids
+        ? `<span class="sidenav-chevron-inline" aria-hidden="true">&#8288;<span class="sidenav-chevron-glyph"></span></span>` +
+          `<span class="sr-only">, has subpages</span>`
+        : '') +
+      `</a>`
+    );
+  }
+  function a8Groups(rows, slug) {
+    return `<ul class="a8-list">` + rows.map((c) => {
+      const grand = (PAGES[c].c || []).filter((g) => PAGES[g]);
+      const sub = grand.length
+        ? `<ul class="a8-sub">${grand.map((g) => `<li>${a8Row(g, slug, false)}</li>`).join('')}</ul>`
+        : '';
+      return `<li class="a8-group">${a8Row(c, slug, true)}${sub}</li>`;
+    }).join('') + `</ul>`;
+  }
+
+  function renderSidenav(slug) {
+    if (slug === HOME) return '';
+    const wide = a8Section(slug);
+"""),
+    (r"""    const section = hasKids(slug) ? slug : (parent && parent !== HOME ? parent : slug);
+    const onSection = section === slug;""",
+     r"""    const section = wide || (hasKids(slug) ? slug : (parent && parent !== HOME ? parent : slug));
+    const onSection = section === slug;"""),
+    (r"""    return `${back}<div class="sidenav-after-back">${title}<ul>${items}</ul></div>`;""",
+     r"""    return `${back}<div class="sidenav-after-back">${title}${wide ? a8Groups(rows, slug) : `<ul>${items}</ul>`}</div>`;"""),
+    # the side menu's name for screen readers follows the menu shown
+    (r"""      const sideSection = hasKids(slug) ? slug : (PAGES[slug].p && PAGES[slug].p !== HOME ? PAGES[slug].p : slug);""",
+     r"""      const sideSection = a8Section(slug) || (hasKids(slug) ? slug : (PAGES[slug].p && PAGES[slug].p !== HOME ? PAGES[slug].p : slug));"""),
+    # long section menus scroll inside the rail: a new menu starts at its top,
+    # the same menu keeps its place, and the current page is never out of view
+    (r"""    alignSidenavBack();
+    renderHeaderNav(slug);""",
+     r"""    alignSidenavBack();
+    if (sidenav.dataset.cue) sidenav.scrollTop = 0;
+    {
+      const cur = sidenav.querySelector('[aria-current="page"]');
+      if (cur && sidenav.clientHeight) {
+        const r = cur.getBoundingClientRect(), n = sidenav.getBoundingClientRect();
+        if (r.top < n.top || r.bottom > n.bottom) sidenav.scrollTop += r.top - n.top - (n.height - r.height) / 2;
+      }
+    }
+    renderHeaderNav(slug);"""),
+    # menu-change cue: the fade plays only when the menu really changes
+    (r"""    const cueSection = isHome ? null : (hasKids(slug) ?""",
+     r"""    const cueSection = isHome ? null : a8Section(slug) || (hasKids(slug) ?"""),
+]
+
 CTAS = """
               <a data-nav href="#/admissions-visit" class="masthead-cta">
                 <span class="t16">Visit</span>
@@ -430,11 +544,15 @@ def build(name, src=None, c=False, c_js=None, extra_css=''):
         s = s.replace(old, c_js or C_JS)
         s = s.replace('<style id="bloomington-placeholders">', C_CSS + '<style id="bloomington-placeholders">')
         assert 'mega-c-layout' in s
-    if name == 'a7':
+    if name in ('a7', 'a8'):
         assert s.count(A7_ITEM_OLD) == 1, 'A7: side menu row'
         s = s.replace(A7_ITEM_OLD, A7_ITEM_NEW)
         for old, new in A7_JS_SWAPS:
             assert s.count(old) == 1, 'A7: menu cue ' + old[:40]
+            s = s.replace(old, new)
+    if name == 'a8':
+        for old, new in A8_JS_SWAPS:
+            assert s.count(old) == 1, 'A8: ' + old[:40]
             s = s.replace(old, new)
     if extra_css:
         assert s.count('</body>') == 1
@@ -446,4 +564,5 @@ def build(name, src=None, c=False, c_js=None, extra_css=''):
 for n in ['a6', 'a6-gc', 'b10', 'b10-gc', 'b11', 'b11-gc', 'b12', 'b12-gc', 'b13', 'b13-gc']:
     print(n, build(n))
 print('a7', build('a7', 'a6', extra_css=A7_CSS))
+print('a8', build('a8', 'a6', extra_css=A7_CSS + A8_CSS))
 print('c1', build('c1', 'b13', True)); print('c1-gc', build('c1-gc', 'b13-gc', True))
