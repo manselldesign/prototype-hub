@@ -496,8 +496,9 @@ A8_JS_SWAPS = [
     (r"""    alignSidenavBack();
     renderHeaderNav(slug);""",
      r"""    alignSidenavBack();
-    if (sidenav.dataset.cue) sidenav.scrollTop = 0;
-    {
+    /* Children only menu: always starts from its top, never at the current page (Jenn, 2026-11-30). */
+    if (sidenav.dataset.cue || !a8Section(slug)) sidenav.scrollTop = 0;
+    else {
       const cur = sidenav.querySelector('[aria-current="page"]');
       if (cur && sidenav.clientHeight) {
         const r = cur.getBoundingClientRect(), n = sidenav.getBoundingClientRect();
@@ -619,6 +620,12 @@ def build(name, src=None, c=False, c_js=None, extra_css=''):
         for old, new in A7_JS_SWAPS:
             assert s.count(old) == 1, 'A7: menu cue ' + old[:40]
             s = s.replace(old, new)
+    # Children only side menus always start from the top; they never scroll
+    # to the page you are on (Jenn, 2026-11-30). A8/A9 handle this in their own swap.
+    if not name.endswith('-gc') and name not in ('a8', 'a9'):
+        old = "    alignSidenavBack();\n    renderHeaderNav(slug);"
+        assert s.count(old) == 1, 'menu starts from top'
+        s = s.replace(old, "    alignSidenavBack();\n    sidenav.scrollTop = 0; /* Children only menu always starts from its top */\n    renderHeaderNav(slug);")
     if name in ('a8', 'a9'):
         for old, new in A8_JS_SWAPS:
             assert s.count(old) == 1, 'A8: ' + old[:40]

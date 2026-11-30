@@ -4090,6 +4090,7 @@
     fitCrumbs();
     paintIcons(sidenav);
     alignSidenavBack();
+    sidenav.scrollTop = 0; /* Children only menu always starts from its top */
     renderHeaderNav(slug);
     closeMega();
 

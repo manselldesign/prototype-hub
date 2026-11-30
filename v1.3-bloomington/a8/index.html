@@ -4143,8 +4143,9 @@
     fitCrumbs();
     paintIcons(sidenav);
     alignSidenavBack();
-    if (sidenav.dataset.cue) sidenav.scrollTop = 0;
-    {
+    /* Children only menu: always starts from its top, never at the current page (Jenn, 2026-11-30). */
+    if (sidenav.dataset.cue || !a8Section(slug)) sidenav.scrollTop = 0;
+    else {
       const cur = sidenav.querySelector('[aria-current="page"]');
       if (cur && sidenav.clientHeight) {
         const r = cur.getBoundingClientRect(), n = sidenav.getBoundingClientRect();
