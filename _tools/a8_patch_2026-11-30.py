@@ -1,5 +1,7 @@
 """A8 (2026-11-30): adds the A8 side menu option to _tools/bloomington/build.py.
-Run once: python3 a8_patch.py path/to/build.py"""
+Run once on a build.py without A8: python3 a8_patch_2026-11-30.py path/to/build.py
+This is the final version (round 2 refinements: 280px rail, 12px indent, 8/12/20 spacing,
+bottom fade, softer Back and pages). build.py already has it applied."""
 import sys, pathlib
 f = pathlib.Path(sys.argv[1]); s = f.read_text()
 assert 'A8_CSS' not in s, 'already patched'
@@ -26,20 +28,53 @@ A8_CSS = \'\'\'<style id="sidenav-a8">
      (28px in all).
      Section menu: tier 2 pages are headings, action/sm/strong 14/20 (weight
      600, width 100), 8px above their list (12 until Jenn tightened it); rows body/xs/regular 14/20.
-     A 1px rule between groups with 12px above and below it, so it is clear
+     A 1px rule after each group's list (see below), so it is clear
      which pages belong to which heading. Rules are drawn inside the padding
      (inset shadow) so everything stays on the 4px grid. No rule under the
      last group. */
+  /* MORE-BELOW FADE (Jenn, 2026-11-30). A long section menu scrolls inside
+     the rail. While there is more below, the last 48px of the rail fade
+     out, so it is clear the list continues; the fade goes away at the end
+     of the list. It is a mask on the rail, so nothing is drawn over the
+     links and nothing moves. a8More() sets data-more. */
+  @property --a8-fade { syntax: '<length>'; inherits: false; initial-value: 0px; }
   @media (min-width: 1024px) {
-    #sidenav a.sidenav-title { padding-bottom: 12px; }
-    #sidenav .sidenav-after-back > ul { gap: 8px; padding-top: 12px; box-shadow: inset 0 1px 0 #EDDDC4; }
-    #sidenav ul a.sidenav-item::before { inset: -4px 0; }
+    /* The rail is 280px, A6's width (A7 is 260): room for the 12px indent. */
+    :root { --sidenav-width: 280px; }
+    #sidenav {
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--a8-fade)), transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 calc(100% - var(--a8-fade)), transparent 100%);
+      transition: --a8-fade 200ms ease-out;
+    }
+    #sidenav[data-more] { --a8-fade: 48px; }
+    /* Title to its rule: 8px (12 until Jenn tightened it, 2026-11-30). */
+    #sidenav a.sidenav-title { padding-bottom: 8px; }
+    /* TYPE PASS (Jenn, 2026-11-30), color only. The title stays
+       action/lg/strong 16/24, weight 600 (tried heading/sm/strong 700; Jenn
+       went back to 600).
+       - Back: text/default #343C42 (was text/strong #1F2528), a quieter
+         control above the title.
+       - Pages under a heading: text/default #343C42, so the text/strong
+         headings stand out (same as the Children + Grandchildren versions).
+       Hover, focus and the current page still turn crimson. */
+    #sidenav .nav-btn-back:not(:hover):not(:focus-visible):not(:active) { color: #343C42; }
+    #sidenav ul.a8-sub a.sidenav-item:not(.text-crimson):not(:hover):not(:focus-visible):not(:active) { color: #343C42; }
+    #sidenav .sidenav-after-back > ul { gap: 12px; padding-top: 20px; box-shadow: inset 0 1px 0 #EDDDC4; }
+    #sidenav ul a.sidenav-item::before { inset: -6px 0; }
     #sidenav .sidenav-after-back > ul.a8-list { gap: 0; }
-    #sidenav .a8-group { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; box-shadow: inset 0 1px 0 #EDDDC4; }
-    #sidenav .a8-group:first-child { padding-top: 0; box-shadow: none; }
+    /* 2026-11-30 (Jenn): fewer lines. A rule only where a group's list of
+       pages ends (12px above and below it). A heading that directly follows
+       another heading has no rule; they sit 12px apart like rows. */
+    /* Final rhythm (Jenn, 2026-11-30): 8px inside a group (heading to first
+       page, and page to page), 12px between headings that follow one
+       another, 20px above and below each rule (and under the title rule). */
+    #sidenav .a8-group { display: flex; flex-direction: column; gap: 8px; padding: 0 0 12px; }
+    #sidenav .a8-group:has(.a8-sub) { padding-bottom: 20px; }
+    #sidenav .a8-group:has(.a8-sub) + .a8-group { padding-top: 20px; box-shadow: inset 0 1px 0 #EDDDC4; }
     #sidenav .a8-group:last-child { padding-bottom: 0; }
-    /* 2026-11-30 (Jenn): pages under a heading are indented 8px. */
-    #sidenav ul.a8-sub { list-style: none; margin: 0; padding: 0 0 0 8px; display: flex; flex-direction: column; gap: 8px; }
+    /* 2026-11-30 (Jenn): pages under a heading are indented 12px (8 at first). */
+    #sidenav ul.a8-sub { list-style: none; margin: 0; padding: 0 0 0 12px; display: flex; flex-direction: column; gap: 8px; }
+    #sidenav ul.a8-sub a.sidenav-item::before { inset: -4px 0; }
     #sidenav ul.a8-sub > li::after { display: none; }
     #sidenav ul a.sidenav-item.a8-head .sidenav-item-label,
     #sidenav ul a.sidenav-item.a8-head .sidenav-item-label.is-current { font-variation-settings: 'wght' 600, 'wdth' 100; }
@@ -63,6 +98,14 @@ A8_JS_SWAPS = [
     if (chain.length > 3 || (chain.length === 3 && hasKids(slug))) return null;
     return chain[0];
   }
+  /* A8: is there more of the side menu below the bottom of the rail? */
+  function a8More() {
+    const n = document.getElementById('sidenav');
+    n.toggleAttribute('data-more', n.scrollHeight - n.scrollTop - n.clientHeight > 8);
+  }
+  document.addEventListener('scroll', (e) => { if (e.target && e.target.id === 'sidenav') a8More(); }, { capture: true, passive: true });
+  window.addEventListener('resize', a8More);
+  window.addEventListener('load', a8More);
   function a8Row(c, slug, head) {
     const current = c === slug;
     const kids = !head && hasKids(c);
@@ -113,6 +156,7 @@ A8_JS_SWAPS = [
         if (r.top < n.top || r.bottom > n.bottom) sidenav.scrollTop += r.top - n.top - (n.height - r.height) / 2;
       }
     }
+    a8More();
     renderHeaderNav(slug);"""),
     # menu-change cue: the fade plays only when the menu really changes
     (r"""    const cueSection = isHome ? null : (hasKids(slug) ?""",
