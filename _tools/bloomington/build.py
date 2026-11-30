@@ -511,6 +511,33 @@ A8_JS_SWAPS = [
      r"""    const cueSection = isHome ? null : a8Section(slug) || (hasKids(slug) ?"""),
 ]
 
+# ---------- A9 (2026-11-30) ----------
+# A8 with no lines between groups (Jenn: lines grouped some children together
+# in ways that were not intended). Every tier 2 page is the same distance from
+# the next one, whether or not it lists pages. The line under the menu title
+# was kept at first, then removed too (Jenn: no borders at all).
+A9_CSS = '''<style id="sidenav-a9">
+  @media (min-width: 1024px) {
+    /* No line under the title either: 20px from the title to the first
+       row, A7's value. */
+    #sidenav a.sidenav-title { padding-bottom: 0; }
+    #sidenav .sidenav-after-back > ul { padding-top: 20px; box-shadow: none; }
+    /* Type and spacing so groups do not run together without lines
+       (Jenn, 2026-11-30):
+       - Tried an 18px title and 16px headings; Jenn went back to A8's
+         sizes (title action/lg/strong 16/24, headings action/sm/strong 14/20).
+       - 20px from the title to the first heading (A7's value) and 20px
+         between groups (tried 16, then 24). Inside a group stays 8px. */
+    /* Every group: no rule, 20px to the next group (tried 16 and 24; 8px
+       is used inside a group). The last group ends flush. */
+    #sidenav .a8-group,
+    #sidenav .a8-group:has(.a8-sub),
+    #sidenav .a8-group:has(.a8-sub) + .a8-group { padding: 0 0 20px; box-shadow: none; }
+    #sidenav .a8-group:last-child { padding-bottom: 0; }
+  }
+</style>
+'''
+
 CTAS = """
               <a data-nav href="#/admissions-visit" class="masthead-cta">
                 <span class="t16">Visit</span>
@@ -586,13 +613,13 @@ def build(name, src=None, c=False, c_js=None, extra_css=''):
         s = s.replace(old, c_js or C_JS)
         s = s.replace('<style id="bloomington-placeholders">', C_CSS + '<style id="bloomington-placeholders">')
         assert 'mega-c-layout' in s
-    if name in ('a7', 'a8'):
+    if name in ('a7', 'a8', 'a9'):
         assert s.count(A7_ITEM_OLD) == 1, 'A7: side menu row'
         s = s.replace(A7_ITEM_OLD, A7_ITEM_NEW)
         for old, new in A7_JS_SWAPS:
             assert s.count(old) == 1, 'A7: menu cue ' + old[:40]
             s = s.replace(old, new)
-    if name == 'a8':
+    if name in ('a8', 'a9'):
         for old, new in A8_JS_SWAPS:
             assert s.count(old) == 1, 'A8: ' + old[:40]
             s = s.replace(old, new)
@@ -607,4 +634,5 @@ for n in ['a6', 'a6-gc', 'b10', 'b10-gc', 'b11', 'b11-gc', 'b12', 'b12-gc', 'b13
     print(n, build(n))
 print('a7', build('a7', 'a6', extra_css=A7_CSS))
 print('a8', build('a8', 'a6', extra_css=A7_CSS + A8_CSS))
+print('a9', build('a9', 'a6', extra_css=A7_CSS + A8_CSS + A9_CSS))
 print('c1', build('c1', 'b13', True)); print('c1-gc', build('c1-gc', 'b13-gc', True))

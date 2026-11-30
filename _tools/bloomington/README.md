@@ -10,6 +10,7 @@ Run from anywhere: `python3 _tools/bloomington/build.py`
 - Builds A7 from a6 (alt side menu, Children only; CSS in build.py, Figma 14754:4280).
 - Builds A8 from a6 (A7's design; one section menu on tier 1-2 pages and tier 3 pages with
   nothing under them, A7's Children menu deeper; CSS and JS swaps in build.py).
+- Builds A9 from a6 (A8 with no lines; even 20px between groups; A9_CSS in build.py).
 - Builds C1 from b13 / b13-gc (4-column mega menu; pages with nothing under them are stacked
   in the last column used, under a "More in {section}" line).
 - Swaps the zoo IA for bloomington.iu.edu's menu tree (`data.txt`).
