@@ -12,6 +12,8 @@ Run from anywhere: `python3 _tools/bloomington/build.py`
   nothing under them, A7's Children menu deeper; CSS and JS swaps in build.py).
 - Builds A9 from a6 (A8 with no lines; grandchildren menus at every depth, in pairs of tiers
   1+2, 3+4, 5+6; 18px title, 16px regular headings; A9_CSS and A9_JS_SWAPS in build.py).
+- Builds A10 from a6 (A9's menus, styled from Jenn's Figma 14899:15017: 16px title, bold 14px headings,
+  2px gray line beside each page list; A10_CSS in build.py).
 - Builds C1 from b13 / b13-gc (4-column mega menu; pages with nothing under them are stacked
   in the last column used, under a "More in {section}" line).
 - Swaps the zoo IA for bloomington.iu.edu's menu tree (`data.txt`).

@@ -562,6 +562,37 @@ A9_JS_SWAPS = [
     return chain[t - 3];                       // odd tier, nothing under it: grandparent's menu'''),
 ]
 
+# ---------- A10 (2026-12-01) ----------
+# A9's menus with the look from Jenn's Figma frame 14899:15017.
+A10_CSS = '''<style id="sidenav-a10">
+  /* A10 (Jenn's Figma 14899:15017). Desktop only.
+     - Menu title: action/lg/strong 16/24, weight 600 (A9: 18px).
+     - 16px from the title to the first heading (A9: 20).
+     - Headings: action/sm/strong 14/20, weight 600, text/default #343C42
+       (A9: 16px regular, text/strong). The current heading turns crimson
+       and underlined; it is already bold, so it keeps its normal width.
+     - 16px between groups (A9: 20); 8px inside a group, as A9.
+     - Pages under a heading: a 2px color/base/light (#E0E0E0) line down the
+       left of the list; the line counts inside the 12px indent (line + 10px),
+       so the names start 12px in and stay on the 4px grid (Figma had line +
+       12px = 14px in; Jenn: fix so it is on the grid).
+     All side menu text stays width 100, as in every other option. */
+  @media (min-width: 1024px) {
+    #sidenav a.sidenav-title,
+    #sidenav a.sidenav-title .sidenav-title-label { font-size: 16px; line-height: 24px; }
+    #sidenav .sidenav-after-back > ul { padding-top: 16px; }
+    #sidenav .a8-group,
+    #sidenav .a8-group:has(.a8-sub),
+    #sidenav .a8-group:has(.a8-sub) + .a8-group { padding: 0 0 16px; }
+    #sidenav .a8-group:last-child { padding-bottom: 0; }
+    #sidenav ul a.sidenav-item.a8-head .sidenav-item-label,
+    #sidenav ul a.sidenav-item.a8-head .sidenav-item-label.is-current { font-size: 14px; line-height: 20px; font-variation-settings: 'wght' 600, 'wdth' 100; }
+    #sidenav ul a.sidenav-item.a8-head:not(.text-crimson):not(:hover):not(:focus-visible):not(:active) { color: #343C42; }
+    #sidenav ul.a8-sub { border-left: 2px solid #E0E0E0; padding-left: 10px; }
+  }
+</style>
+'''
+
 CTAS = """
               <a data-nav href="#/admissions-visit" class="masthead-cta">
                 <span class="t16">Visit</span>
@@ -637,7 +668,7 @@ def build(name, src=None, c=False, c_js=None, extra_css=''):
         s = s.replace(old, c_js or C_JS)
         s = s.replace('<style id="bloomington-placeholders">', C_CSS + '<style id="bloomington-placeholders">')
         assert 'mega-c-layout' in s
-    if name in ('a7', 'a8', 'a9'):
+    if name in ('a7', 'a8', 'a9', 'a10'):
         assert s.count(A7_ITEM_OLD) == 1, 'A7: side menu row'
         s = s.replace(A7_ITEM_OLD, A7_ITEM_NEW)
         for old, new in A7_JS_SWAPS:
@@ -645,15 +676,15 @@ def build(name, src=None, c=False, c_js=None, extra_css=''):
             s = s.replace(old, new)
     # Children only side menus always start from the top; they never scroll
     # to the page you are on (Jenn, 2026-11-30). A8/A9 handle this in their own swap.
-    if not name.endswith('-gc') and name not in ('a8', 'a9'):
+    if not name.endswith('-gc') and name not in ('a8', 'a9', 'a10'):
         old = "    alignSidenavBack();\n    renderHeaderNav(slug);"
         assert s.count(old) == 1, 'menu starts from top'
         s = s.replace(old, "    alignSidenavBack();\n    sidenav.scrollTop = 0; /* Children only menu always starts from its top */\n    renderHeaderNav(slug);")
-    if name in ('a8', 'a9'):
+    if name in ('a8', 'a9', 'a10'):
         for old, new in A8_JS_SWAPS:
             assert s.count(old) == 1, 'A8: ' + old[:40]
             s = s.replace(old, new)
-    if name == 'a9':
+    if name in ('a9', 'a10'):
         for old, new in A9_JS_SWAPS:
             assert s.count(old) == 1, 'A9: ' + old[:40]
             s = s.replace(old, new)
@@ -669,4 +700,5 @@ for n in ['a6', 'a6-gc', 'b10', 'b10-gc', 'b11', 'b11-gc', 'b12', 'b12-gc', 'b13
 print('a7', build('a7', 'a6', extra_css=A7_CSS))
 print('a8', build('a8', 'a6', extra_css=A7_CSS + A8_CSS))
 print('a9', build('a9', 'a6', extra_css=A7_CSS + A8_CSS + A9_CSS))
+print('a10', build('a10', 'a6', extra_css=A7_CSS + A8_CSS + A9_CSS + A10_CSS))
 print('c1', build('c1', 'b13', True)); print('c1-gc', build('c1-gc', 'b13-gc', True))
