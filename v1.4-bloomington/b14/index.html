@@ -704,7 +704,7 @@
   :root {
     --sidenav-width: 280px; /* A6: 280 (the other prototypes use 260) so fewer labels wrap */
     --sidenav-pad-x: 24px; /* equal inner L/R; measured from the cream-rule gap */
-    --header-h: 98px;      /* 12 + 44 lockup + 6 + 24 CTAs + 12 (12px above and below the CTAs; CTAs 24px on Mobile, 2026-12-03) */
+    --header-h: 98px;      /* 12 + 44 lockup + 2 + 32 CTAs + 8 (8px above and below the CTAs, 2026-12-03; was 12) */
     --chrome-gutter: 16px; /* equal header L/R; former `px-4` */
   }
 
@@ -844,8 +844,8 @@
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    height: var(--cta-h, 32px);
-    min-height: var(--cta-h, 32px);
+    height: 32px;
+    min-height: 32px;
     padding: 0 12px;
     gap: 8px;
     flex-shrink: 0;
@@ -2383,11 +2383,9 @@
       gap: 8px;
       grid-column: 1 / -1;
       grid-row: 2;
-      /* Mobile: Visit and Apply lose 4px top and bottom padding: 24px tall (2026-12-03) */
-      --cta-h: 24px;
-      /* 6px + the 6px under the 32px Search/Menu buttons in the 44px
-         lockup row = 12px, the same as the 12px under Visit/Apply (2026-12-03) */
-      padding: 6px 0 12px;
+      /* 2px + the 6px under the 32px Search/Menu buttons in the 44px
+         lockup row = 8px, the same as the 8px under Visit/Apply (2026-12-03; was 12 and 12) */
+      padding: 2px 0 8px;
     }
     .masthead-search-btn {
       grid-column: 2;
