@@ -664,7 +664,7 @@
      Layout:
        - Header is `position: sticky; top: 0; left: 0; right: 0; width: 100%`.
          No `--sidenav-width` offset, no 325px right spacer. Height is
-         `--header-h` (116px mobile / 125px desktop) with
+         `--header-h` (106px mobile / 125px desktop) with
          `box-sizing: border-box`. Desktop stacks lockup+CTAs+search button
          over the section links. Mobile (Figma `1504:243935`) is two rows:
          lockup + Search/Menu (12px pad), then the same two CTAs as
@@ -704,7 +704,7 @@
   :root {
     --sidenav-width: 280px; /* A6: 280 (the other prototypes use 260) so fewer labels wrap */
     --sidenav-pad-x: 24px; /* equal inner L/R; measured from the cream-rule gap */
-    --header-h: 116px;     /* Figma mobile `1504:243935`: 68 lockup + 48 CTA row */
+    --header-h: 106px;     /* 12 + 44 lockup + 6 + 32 CTAs + 12 (12px above and below the CTAs) */
     --chrome-gutter: 16px; /* equal header L/R; former `px-4` */
   }
 
@@ -2383,8 +2383,9 @@
       gap: 8px;
       grid-column: 1 / -1;
       grid-row: 2;
-      /* Finish the 68px lockup row (12) + CTA row pt 4 (Figma `1504:244719`) */
-      padding: 16px 0 12px;
+      /* 6px + the 6px under the 32px Search/Menu buttons in the 44px
+         lockup row = 12px, the same as the 12px under Visit/Apply (2026-12-03) */
+      padding: 6px 0 12px;
     }
     .masthead-search-btn {
       grid-column: 2;
