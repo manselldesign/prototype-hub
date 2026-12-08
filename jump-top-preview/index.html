@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jump to top preview</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;font:14px/20px system-ui,sans-serif;background:#f7f7f8;color:#1f2528}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #e0e0e0}
+.bar strong{margin-right:auto}
+label{display:flex;gap:8px;align-items:center}
+select{font:inherit;padding:6px 8px;border:1px solid #b9c1c6;border-radius:4px;background:#fff;color:#1f2528;min-height:36px}
+select:focus-visible{outline:2px solid #990000;outline-offset:2px}
+.note{flex-basis:100%;margin:0;color:#343c42;font-size:13px}
+iframe{flex:1;width:100%;border:0;background:#fff}
+</style></head><body>
+<div class="bar">
+  <strong>Jump to top: test copy (not in the dochub yet)</strong>
+  <label>Layout <select id="lay"><option value="layout-details-page">Details Page</option><option value="layout-index-page">Index Page</option><option value="layout-card-grid-page">Card Grid Page</option></select></label>
+  <label>Side navigation <select id="nav"><option value="1">With</option><option value="0">Without</option></select></label>
+  <label>Theme <select id="thm"><option value="light">Light</option><option value="dark">Dark</option><option value="crimson">Crimson</option></select></label>
+  <p class="note">Scroll down inside the page: the Top button appears after one screen. Press Tab to reach it with the keyboard and see the focus ring.</p>
+</div>
+<iframe id="f" title="Layout example with the jump to top button"></iframe>
+<script>
+{
+  const f = document.getElementById('f');
+  const sel = ['lay', 'nav', 'thm'].map(id => document.getElementById(id));
+  const load = () => {
+    const url = 'frame.html#frame=' + sel[0].value + '&sidenav=' + sel[1].value + '&theme=' + sel[2].value;
+    f.src = 'about:blank';
+    setTimeout(() => { f.src = url; }, 50);
+  };
+  sel.forEach(s => s.addEventListener('change', load));
+  load();
+}
+</script>
+</body></html>
