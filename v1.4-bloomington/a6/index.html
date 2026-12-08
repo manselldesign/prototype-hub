@@ -1518,11 +1518,15 @@
   #sidenav .sidenav-back-wrap .nav-btn-back {
     flex: 0 1 auto;
   }
+  /* v1.4: Back is never cut. A long label wraps onto more lines and the
+     menu below moves down. The arrow stays on the first line. */
   #sidenav .nav-btn-back .t-sidenav-back {
     min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
+    white-space: normal;
+    overflow: visible;
   }
+  #sidenav .sidenav-back-wrap .nav-btn-back { align-items: flex-start; }
+  #sidenav .sidenav-back-wrap .nav-btn-back > [data-icon] { margin-top: 4px; }
   #sidenav .sidenav-back-wrap.is-expanded {
     align-items: flex-start;
   }
@@ -3627,11 +3631,6 @@
         `<a data-nav href="${href(backTo)}" class="nav-btn-back" data-full="${esc(PAGES[backTo].l)}">` +
         `<span data-icon="arrow-left" class="block size-3 shrink-0"></span>` +
         `<span class="t-sidenav-back"><span class="sr-only">Back to </span>${esc(PAGES[backTo].l)}</span></a>` +
-        // A6: shown only when the label is cut (see fitSidenavBack).
-        `<button type="button" class="sidenav-back-more" data-back-more aria-expanded="false" hidden>` +
-        `<span class="sr-only">Show full name</span>` +
-        `<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false">` +
-        ICON_12.ellipsis.map((d) => `<path d="${d}"/>`).join('') + `</svg></button>` +
         `</div>`
       : '';
     return `${back}<div class="sidenav-after-back">${title}<ul>${items}</ul></div>`;
@@ -3931,6 +3930,9 @@
   let backExpanded = false;
   let backAnimating = 0; // time until which an open/close animation runs
   function fitSidenavBack() {
+    // v1.4: no more cutting — the Back label always wraps in full.
+    backExpanded = false;
+    return;
     const wrap = sidenav.querySelector('.sidenav-back-wrap');
     if (!wrap) return;
     // Do not rebuild the label in the middle of its own animation.
