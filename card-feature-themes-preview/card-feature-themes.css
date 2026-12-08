@@ -34,7 +34,7 @@
 .rvt-card-feature__eyebrow,.rvt-card-feature__title{color:var(--rvt-component-card-feature-title)}
 .rvt-card-feature__desc{color:var(--rvt-component-card-feature-text)}
 .rvt-card-feature:hover .rvt-card-feature__link-text{color:var(--rvt-component-card-feature-title)}
-.rvt-card-feature__arrow{box-shadow:inset 1px 1px 0 0 var(--rvt-component-card-feature-border);color:var(--rvt-component-card-feature-title)}
+.rvt-card-feature__arrow{box-shadow:inset 2px 2px 0 0 var(--rvt-component-card-feature-border);color:var(--rvt-component-card-feature-title)}
 .rvt-card-feature:hover .rvt-card-feature__arrow,
 :is(.rvt-theme-dark,.rvt-theme-crimson) .rvt-card-feature:hover .rvt-card-feature__arrow{background:var(--rvt-component-card-feature-hover)}
 .rvt-card-feature__badge{box-shadow:0 0 0 1px var(--rvt-component-badge-ring)}
