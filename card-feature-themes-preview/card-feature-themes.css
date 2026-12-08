@@ -24,7 +24,7 @@
   --rvt-component-card-feature-background: var(--rvt-color-base-dark);
   --rvt-component-card-feature-title: var(--rvt-color-base-ultra-light);
   --rvt-component-card-feature-text: var(--rvt-color-base-ultra-light);
-  --rvt-component-card-feature-border: var(--rvt-color-base-ultra-light);
+  --rvt-component-card-feature-border: var(--rvt-color-base-main);
   --rvt-component-card-feature-hover: var(--rvt-color-base-main);
   --rvt-component-card-feature-edge: var(--rvt-color-base-ultra-light);
 }
