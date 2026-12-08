@@ -1,0 +1,43 @@
+/* ===== PREVIEW (2026-12-08): rvt-card-feature "contrast surface" =====
+   The card always takes the opposite surface of the section it sits on, so it stands out:
+     Light section   -> Crimson card (white text)
+     Crimson section -> White card (crimson title, body text)
+     Dark section    -> Near-black card with a white edge that always shows
+   One set of component tokens, set once per theme. The card's CSS only reads these tokens. */
+:is(:root,.rvt-theme-light){
+  --rvt-component-card-feature-background: var(--rvt-color-brand-main);
+  --rvt-component-card-feature-title: var(--rvt-color-base-ultra-light);
+  --rvt-component-card-feature-text: var(--rvt-color-base-ultra-light);
+  --rvt-component-card-feature-border: var(--rvt-color-base-ultra-light);
+  --rvt-component-card-feature-hover: var(--rvt-color-brand-dark);
+  --rvt-component-card-feature-edge: transparent;
+}
+.rvt-theme-crimson{
+  --rvt-component-card-feature-background: var(--rvt-color-base-ultra-light);
+  --rvt-component-card-feature-title: var(--rvt-color-brand-main);
+  --rvt-component-card-feature-text: var(--rvt-color-base-body);
+  --rvt-component-card-feature-border: var(--rvt-color-brand-main);
+  --rvt-component-card-feature-hover: var(--rvt-color-brand-ultra-light);
+  --rvt-component-card-feature-edge: transparent;
+}
+.rvt-theme-dark{
+  --rvt-component-card-feature-background: var(--rvt-color-base-dark);
+  --rvt-component-card-feature-title: var(--rvt-color-base-ultra-light);
+  --rvt-component-card-feature-text: var(--rvt-color-base-ultra-light);
+  --rvt-component-card-feature-border: var(--rvt-color-base-ultra-light);
+  --rvt-component-card-feature-hover: var(--rvt-color-base-main);
+  --rvt-component-card-feature-edge: var(--rvt-color-base-ultra-light);
+}
+.rvt-card-feature{background:var(--rvt-component-card-feature-background)}
+/* Edge: 2px outside the card. Invisible on Light and Crimson; white on Dark, alone or in a grid. */
+.rvt-card-feature::after{box-shadow:0 0 0 2px var(--rvt-component-card-feature-edge)}
+.rvt-card-feature__eyebrow,.rvt-card-feature__title{color:var(--rvt-component-card-feature-title)}
+.rvt-card-feature__desc{color:var(--rvt-component-card-feature-text)}
+.rvt-card-feature:hover .rvt-card-feature__link-text{color:var(--rvt-component-card-feature-title)}
+.rvt-card-feature__arrow{box-shadow:inset 1px 1px 0 0 var(--rvt-component-card-feature-border);color:var(--rvt-component-card-feature-title)}
+.rvt-card-feature:hover .rvt-card-feature__arrow,
+:is(.rvt-theme-dark,.rvt-theme-crimson) .rvt-card-feature:hover .rvt-card-feature__arrow{background:var(--rvt-component-card-feature-hover)}
+.rvt-card-feature__badge{box-shadow:0 0 0 1px var(--rvt-component-badge-ring)}
+.rvt-card-feature:has(.rvt-card-feature__link:focus-visible){outline-offset:2px}
+/* Grids of feature cards sit 4px apart (spacing/4), as in the Figma Card Grid. */
+:is(.rvt-card-grid,.rvt-section-intro__grid):has(>li>.rvt-card-feature){gap:var(--rvt-spacing-4)}

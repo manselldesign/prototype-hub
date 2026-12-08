@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature card: theme preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap">
+<style>
+  body{margin:0;font-family:'Roboto Flex',system-ui,sans-serif;color:#1f2528;background:#f7f7f8}
+  header{padding:24px 24px 8px;max-width:1440px;margin:0 auto}
+  h1{margin:0 0 4px;font-size:28px}
+  p{margin:0 0 16px;color:#343c42;max-width:70ch}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .controls button{font:inherit;font-size:14px;padding:6px 14px;border:1px solid #1f2528;background:#fff;border-radius:999px;cursor:pointer}
+  .controls button[aria-pressed="true"]{background:#1f2528;color:#fff}
+  main{max-width:1440px;margin:0 auto;padding:8px 24px 48px;display:grid;gap:32px}
+  h2{margin:0 0 8px;font-size:18px}
+  .stage{position:relative;overflow:hidden;border:1px solid #e0e0e0;background:#fff}
+  .stage iframe{position:absolute;top:0;left:0;width:1440px;height:1000px;border:0;transform-origin:0 0}
+  a{color:#990000}
+</style>
+</head>
+<body>
+<header>
+  <h1>Feature card: new theme looks</h1>
+  <p>Same page, three themes. The card takes the opposite surface of its section: crimson on Light, white on Crimson, and near-black with a white edge on Dark. Hover a card to see the arrow box fill. Each frame can be scrolled.</p>
+  <div class="controls" role="group" aria-label="Card type">
+    <button type="button" data-card="category-images" aria-pressed="true">Images</button>
+    <button type="button" data-card="category-stickers" aria-pressed="false">Stickers</button>
+    <a href="index.html?frame=layout-card-grid-page&sidenav=0&card=category-images&theme=light" target="_blank" id="full">Open full page</a>
+  </div>
+</header>
+<main>
+  <section><h2>Light</h2><div class="stage"><iframe data-theme="light" title="Card Grid Page, Light theme"></iframe></div></section>
+  <section><h2>Crimson</h2><div class="stage"><iframe data-theme="crimson" title="Card Grid Page, Crimson theme"></iframe></div></section>
+  <section><h2>Dark</h2><div class="stage"><iframe data-theme="dark" title="Card Grid Page, Dark theme"></iframe></div></section>
+</main>
+<script>
+  const frames=[...document.querySelectorAll('iframe')];
+  const fit=()=>frames.forEach(f=>{const w=f.parentElement.clientWidth,sc=Math.min(1,w/1440);f.style.transform=`scale(${sc})`;f.parentElement.style.height=Math.round(1000*sc)+'px';});
+  const load=card=>{frames.forEach(f=>{f.onload=()=>setTimeout(()=>{try{const d=f.contentDocument,g=d.querySelector('.lp-sec--head');if(g)f.contentWindow.scrollTo(0,g.getBoundingClientRect().top+f.contentWindow.scrollY-24);}catch(e){}},400);f.src=`index.html?frame=layout-card-grid-page&sidenav=0&card=${card}&theme=${f.dataset.theme}`;});
+    document.getElementById('full').href=`index.html?frame=layout-card-grid-page&sidenav=0&card=${card}&theme=light`;};
+  document.querySelectorAll('[data-card]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-card]').forEach(x=>x.setAttribute('aria-pressed',x===b));load(b.dataset.card);}));
+  fit();addEventListener('resize',fit);load('category-images');
+</script>
+</body>
+</html>
