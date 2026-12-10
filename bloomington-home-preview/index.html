@@ -7995,9 +7995,9 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       return html.replace(/\s*<article class="rvt-hero-statement__card">[\s\S]*?<\/article>/, ''); /* no deadline card: the live page has none */
     })();
     const features = [
-      {eyebrow: 'Degrees and majors', title: 'Programs that shape the field', img: IU + 'research/index/nursing.webp'},
-      {eyebrow: 'Liberal arts', title: 'Build perspective across disciplines', img: IU + 'index/painter.webp'},
-      {eyebrow: 'Undergraduate research', title: 'Research happening now. Join in', img: IU + 'index/liberal-arts-foundation1.webp'}
+      {eyebrow: 'Degrees and majors', title: 'Find your major', img: IU + 'research/index/nursing.webp'},
+      {eyebrow: 'Liberal arts', title: 'Explore the liberal arts', img: IU + 'index/painter.webp'},
+      {eyebrow: 'Undergraduate research', title: 'Join a research team', img: IU + 'index/liberal-arts-foundation1.webp'}
     ];
     const featureCard = f => lpImg(lpSwap(FEATURES, {image: {eyebrow: f.eyebrow, title: f.title, desc: ''}}, () => cardFeatureEl('vertical', 'image')), f.img, '', '')
       .replace(/\s*<span class="rvt-badge rvt-card-feature__badge">[\s\S]*?<\/span>/, '')
