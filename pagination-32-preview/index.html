@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pagination 32px preview</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;font:14px/20px system-ui,sans-serif;background:#f7f7f8;color:#1f2528}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #e0e0e0}
+.bar strong{margin-right:auto}
+label{display:flex;gap:8px;align-items:center}
+select{font:inherit;padding:6px 8px;border:1px solid #b9c1c6;border-radius:4px;background:#fff;color:#1f2528;min-height:36px}
+select:focus-visible{outline:2px solid #990000;outline-offset:2px}
+.note{flex-basis:100%;margin:0;color:#343c42;font-size:13px}
+.stage{flex:1;display:flex;justify-content:center;background:#e0e0e0}
+iframe{flex:1;width:100%;border:0;background:#fff}
+.stage.is-mobile iframe{flex:none;width:390px}
+</style></head><body>
+<div class="bar">
+  <strong>Pagination: test copy (not in the dochub yet)</strong>
+  <label>Theme <select id="thm"><option value="light">Light (grids Crimson)</option><option value="dark">Dark</option><option value="crimson">Crimson</option></select></label>
+  <label>Side navigation <select id="nav"><option value="1">With</option><option value="0">Without</option></select></label>
+  <label>Width <select id="bp"><option value="d">Desktop</option><option value="m">Mobile (390px)</option></select></label>
+  <p class="note">Card Grid Page. The pagination sits under the second card grid. Hover a page number, then press Tab to see the focus ring.</p>
+</div>
+<div class="stage" id="stage"><iframe id="f" title="Card Grid Page layout example"></iframe></div>
+<script>
+{
+  const f = document.getElementById('f'), stage = document.getElementById('stage');
+  const [thm, nav, bp] = ['thm', 'nav', 'bp'].map(id => document.getElementById(id));
+  const load = () => {
+    stage.classList.toggle('is-mobile', bp.value === 'm');
+    const url = 'frame.html?frame=layout-card-grid-page&sidenav=' + nav.value + '&card=category-images&theme=' + thm.value;
+    f.src = 'about:blank';
+    setTimeout(() => { f.src = url; f.onload = () => { let n = 0; const t = setInterval(() => { try { const el = f.contentDocument.querySelector('.lp-sec--pagination'); if (el) { el.scrollIntoView({block: 'center'}); clearInterval(t); } } catch (e) {} if (++n > 30) clearInterval(t); }, 200); }; }, 50);
+  };
+  [thm, nav, bp].forEach(s => s.addEventListener('change', load));
+  load();
+}
+</script>
+</body></html>
