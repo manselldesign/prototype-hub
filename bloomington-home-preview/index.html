@@ -7978,7 +7978,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
   layoutPages['layout-index-page'] = (q = new URLSearchParams()) => {
     const IU = 'https://bloomington.iu.edu/images/', NEWS_IMG = 'https://news.iu.edu/live/image/gid/2/width/600/height/430/crop/1/src_region/';
     const hero = (() => {
-      const type = q.get('hero') || 'statement-triple';
+      const type = q.get('hero') || 'statement-single';
       const H = {meta: 'IU Bloomington', title: 'Where impact takes shape',
         body: 'Indiana’s flagship campus, where discovery in genomics, global affairs, the arts and AI turns into real change. Never daunted.',
         actions: ['Apply to IU', 'Request information'], listTitle: 'On this page',
@@ -7989,7 +7989,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       else if (type === 'split') html = lpImg(lpH(lpSwap(HERO_SPLIT, H, () => heroSplitEl('list')), 'rvt-hero-split__title', 1), ph.split.src, ph.trophy);
       else {
         const layout = ['double', 'triple'].includes(type.replace('statement-', '')) ? type.replace('statement-', '') : 'single';
-        const photos = ph[layout].map(p => ({src: p.src, w: 900, alt: ph[p.alt || 'trophy']}));
+        const photos = layout === 'single' ? [{src: 'img/home-hero-violin.webp', w: 900, alt: 'A Jacobs School of Music student plays the violin in a concert hall, with the pipe organ behind him.'}] : ph[layout].map(p => ({src: p.src, w: 900, alt: ph[p.alt || 'trophy']}));
         html = lpH(lpSwap(HERO_STATEMENT, {...H, photos}, () => heroStatementEl(layout)), 'rvt-hero-statement__title', 1);
       }
       return html.replace(/\s*<article class="rvt-hero-statement__card">[\s\S]*?<\/article>/, ''); /* no deadline card: the live page has none */
