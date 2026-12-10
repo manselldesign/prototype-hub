@@ -17,7 +17,8 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 .stage.is-mobile iframe{flex:none;width:390px}
 </style></head><body>
 <div class="bar">
-  <strong>Pagination: test copy (not in the dochub yet)</strong>
+  <strong>Pagination round 2: test copy (not in the dochub yet)</strong>
+  <label>Cards <select id="card"><option value="category-images">Page 4 of 12</option><option value="profile">Page 1 of 3</option></select></label>
   <label>Theme <select id="thm"><option value="light">Light (grids Crimson)</option><option value="dark">Dark</option><option value="crimson">Crimson</option></select></label>
   <label>Side navigation <select id="nav"><option value="1">With</option><option value="0">Without</option></select></label>
   <label>Width <select id="bp"><option value="d">Desktop</option><option value="m">Mobile (390px)</option></select></label>
@@ -27,14 +28,14 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 <script>
 {
   const f = document.getElementById('f'), stage = document.getElementById('stage');
-  const [thm, nav, bp] = ['thm', 'nav', 'bp'].map(id => document.getElementById(id));
+  const [thm, nav, bp, card] = ['thm', 'nav', 'bp', 'card'].map(id => document.getElementById(id));
   const load = () => {
     stage.classList.toggle('is-mobile', bp.value === 'm');
-    const url = 'frame.html?frame=layout-card-grid-page&sidenav=' + nav.value + '&card=category-images&theme=' + thm.value;
+    const url = 'frame.html?frame=layout-card-grid-page&sidenav=' + nav.value + '&card=' + card.value + '&theme=' + thm.value;
     f.src = 'about:blank';
     setTimeout(() => { f.src = url; f.onload = () => { let n = 0; const t = setInterval(() => { try { const el = f.contentDocument.querySelector('.lp-sec--pagination'); if (el) { el.scrollIntoView({block: 'center'}); clearInterval(t); } } catch (e) {} if (++n > 30) clearInterval(t); }, 200); }; }, 50);
   };
-  [thm, nav, bp].forEach(s => s.addEventListener('change', load));
+  [thm, nav, bp, card].forEach(s => s.addEventListener('change', load));
   load();
 }
 </script>
