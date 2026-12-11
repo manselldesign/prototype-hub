@@ -3712,15 +3712,35 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 @media (prefers-reduced-motion:reduce){.rvt-jump-top,.rvt-jump-top.is-visible{transform:none;transition:none}}
 </style>
 <style id="index-refine-preview">
-/* PREVIEW 2026-12-11 (Index Page only): less crimson, stats with body text and no stickers, flush billboard, lead + two feature cards. */
+/* PREVIEW 2026-12-11 (Index Page only). */
+/* Stats: tags are kept for eyebrows and metadata, so the label uses heading/xs/strong in text/brand. Stickers stay on by default. */
 .lp .rvt-stat__label{font:var(--rvt-font-heading-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-brand)}
+/* Billboard: picture flush to the panel edges at full height. Under 1100px of row width the picture slims to half, so the text never gets crunched. */
 .lp-bb-flush .rvt-billboard{align-items:stretch}
 .lp-bb-flush .rvt-billboard__media,.lp-bb-flush .rvt-billboard--reversed .rvt-billboard__media{padding:0}
 .lp-bb-flush .rvt-billboard__media img{height:100%}
 .lp-bb-flush .rvt-billboard__content{align-self:end}
-@container (min-width:960px){
+@container (max-width:1099px){
+  .lp-bb-flush .rvt-billboard,.lp-bb-flush .rvt-billboard--reversed{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+/* Lead + two (exactly 3 feature cards; card 1 Vertical, cards 2 and 3 Horizontal).
+   600px or wider: two columns, the lead on top across both (picture 2:1), the other two side by side below it.
+   1044px or wider (each half is 520px, so cards 2 and 3 stay side-by-side cards): the lead fills the left half and spans both rows.
+   Under 600px: the grid's normal one-per-row stack. */
+@media (min-width:768px){ /* phones keep the one-per-row stack */
+@container (min-width:600px){
   .rvt-section-intro__grid--lead{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .rvt-section-intro__grid--lead>li:first-child{grid-row:span 2}
+  .rvt-section-intro__grid--lead>li:first-child{grid-column:1 / -1}
+  .rvt-section-intro__grid--lead>li:first-child .rvt-card-feature__media{aspect-ratio:2/1}
+}
+@container (min-width:1044px){
+  .rvt-section-intro__grid--lead>li:first-child{grid-column:auto;grid-row:span 2}
+  .rvt-section-intro__grid--lead>li:first-child .rvt-card-feature__media{aspect-ratio:3/2}
+}
+}
+/* Horizontal feature card, 520 to 831px wide: the picture column is at least square (was 650:467), so it holds its own beside the text. */
+@container cf (min-width:520px) and (max-width:831px){
+  .rvt-card-feature--horizontal .rvt-card-feature__media{aspect-ratio:1/1}
 }
 </style>
 </head>
@@ -6713,10 +6733,10 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       <div class="wrap">${lpHero(q.get('hero') || 'statement-single')}</div>
       </div>
       ${lpSection(lpStats([
-        {number: '200+', label: 'Majors to choose from'},
-        {number: '750+', label: 'Student organizations on campus'},
-        {number: '160+', label: 'Countries our students come from'},
-        {number: '70%', label: 'Of first-year students receive financial aid'}
+        {sticker: 'cap', number: '200+', label: 'Majors to choose from'},
+        {sticker: 'campus-center', number: '750+', label: 'Student organizations on campus'},
+        {sticker: 'globe', number: '160+', label: 'Countries our students come from'},
+        {sticker: 'dollar-sign', number: '70%', label: 'Of first-year students receive financial aid'}
       ], '*Statistics are current as of 2024'))}
       <section class="wrap lp-sec lp-sec--head">${lpSectionIntro({meta: 'Explore IU', title: 'There’s a place for you here',
         body: 'Find your major, your community and the support to make it all work.', link: 'Explore IU'}, features.map((f, i) => featureCard(f, i ? 'horizontal' : 'vertical')), 'featured rvt-section-intro__grid--lead')}</section>
@@ -6725,7 +6745,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
           actions: ['Go beyond the classroom']})}</section>
       <section class="wrap lp-sec lp-ih">${imageHub}</section>
       <div class="lp-band lp-band--theme"><section class="wrap lp-sec lp-sec--head">${applyHub}</section></div>
-      <div class="lp-band lp-band--theme">${lpSection(`<div class="lp-stack lp-stack--billboards lp-bb-flush">
+      <div class="lp-band lp-band--theme" data-band>${lpSection(`<div class="lp-stack lp-stack--billboards lp-bb-flush">
         ${billboardEl(false, true, {...BILLBOARD, img: 'img/index-billboard-01.webp', alt: 'Students in the stands at Memorial Stadium cheer with Indiana University thunder sticks.', focus: '', eyebrow: 'Traditions', title: 'Cheer on the Hoosiers', level: 2,
           desc: 'Game days bring the whole campus together, from tailgates at Memorial Stadium to the Little 500 bike race every spring.',
           links: ['Student tickets', 'Little 500', 'IU traditions', 'Join the Marching Hundred']})}
