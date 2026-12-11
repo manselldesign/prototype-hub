@@ -1234,15 +1234,15 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
    Eyebrow tag/sm/caps text/brand, spacing/8 below, 2px in. Title display/xs/strong text/brand (26/32, 20/24 in Mobile mode). Description body/sm/regular text/default, spacing/16 above.
    Single link: rvt-button Link, Normal, Extra-large, spacing/responsive/xs above. Multiple links: rvt-list-hub Compact, full width, spacing/responsive/xs above. */
 .rvt-billboard-wrap{container-type:inline-size}
-.rvt-billboard{display:grid;grid-template-columns:minmax(0,824fr) minmax(280px,544fr);column-gap:var(--rvt-spacing-responsive-xs);align-items:end;background:var(--rvt-background-strong)}
-.rvt-billboard__media{padding:var(--rvt-spacing-24) 0 var(--rvt-spacing-24) var(--rvt-spacing-24)}
+.rvt-billboard{display:grid;grid-template-columns:minmax(0,824fr) minmax(280px,544fr);column-gap:var(--rvt-spacing-responsive-xs);align-items:stretch;background:var(--rvt-background-strong)}
+.rvt-billboard__media{padding:0} /* 2026-12-11: the picture is flush with the panel's edges and fills its height; no inset frame */
 /* Auto crop: the photo is never resized by hand. The slot sets the shape (1:1 beside the text, 3:2 above it) and object-fit: cover fills it,
    trimming the long sides. The crop is anchored at --image-focus, which defaults to the top centre (50% 0%), so a face near the top of a photo sits lower in the crop with the whole head in view,
    so one landscape photo works in both shapes. A page can move the focal point per image with style="--image-focus: 30% 50%" when a photo needs it. */
-.rvt-billboard__media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:var(--image-focus,50% 0%)}
-.rvt-billboard__content{min-width:0;padding:var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg) 0;overflow-wrap:break-word}
+.rvt-billboard__media img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:var(--image-focus,50% 0%)}
+.rvt-billboard__content{min-width:0;align-self:end;padding:var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg) 0;overflow-wrap:break-word}
 .rvt-billboard--reversed{grid-template-columns:minmax(280px,544fr) minmax(0,824fr)}
-.rvt-billboard--reversed .rvt-billboard__media{order:2;padding:var(--rvt-spacing-24) var(--rvt-spacing-24) var(--rvt-spacing-24) 0}
+.rvt-billboard--reversed .rvt-billboard__media{order:2}
 .rvt-billboard--reversed .rvt-billboard__content{padding:var(--rvt-spacing-responsive-lg) 0 var(--rvt-spacing-responsive-lg) var(--rvt-spacing-responsive-lg)}
 .rvt-billboard__eyebrow{margin:0;padding:0 0 var(--rvt-spacing-8) 2px;color:var(--rvt-text-brand);
   font:var(--rvt-font-tag-sm-caps);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
@@ -1278,16 +1278,28 @@ html body :where(.rvt-card-profile__detail-link,.rvt-card-contact__link,.rvt-acc
 .rvt-billboard__link:hover .rvt-billboard__link-text{text-decoration:underline}
 .rvt-billboard__link:hover svg{fill:var(--rvt-icon-accent)}
 .rvt-billboard__link:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
-@container (max-width:1099px){
+@container (max-width:1199px){
   .rvt-billboard__content{padding:var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs) 0}
   .rvt-billboard--reversed .rvt-billboard__content{padding:var(--rvt-spacing-responsive-xs) 0 var(--rvt-spacing-responsive-xs) var(--rvt-spacing-responsive-xs)}
+  /* Middle step (2026-12-11), 640 to 1199px wide: the picture slims to 40% of the panel (2 : 3) and the billboard takes its Mobile token values (title 20 / 24, spacing/responsive/xs = 24),
+     so long copy still fits. Declared after the padding rules above so they pick up the Mobile spacing. */
+  .rvt-billboard{grid-template-columns:minmax(0,2fr) minmax(280px,3fr);
+    --rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-type-size-responsive-20-26:var(--rvt-type-size-20);--rvt-type-line-height-responsive-24-32:var(--rvt-type-line-height-24)}
+  .rvt-billboard--reversed{grid-template-columns:minmax(280px,3fr) minmax(0,2fr)}
+  .rvt-billboard__title{font-size:var(--rvt-type-size-responsive-20-26);line-height:var(--rvt-type-line-height-responsive-24-32)}
+  /* Frame (2026-12-11): under 1200px (every side-menu page, and tablets) the picture sits inside the panel again: spacing/24 top, bottom and outer side,
+     square, bottom-aligned. When the text runs taller than the picture, the panel grows and the frame above the picture grows with it. Only the wide step is flush. */
+  .rvt-billboard{align-items:end}
+  .rvt-billboard__media{padding:var(--rvt-spacing-24) 0 var(--rvt-spacing-24) var(--rvt-spacing-24)}
+  .rvt-billboard--reversed .rvt-billboard__media{padding:var(--rvt-spacing-24) var(--rvt-spacing-24) var(--rvt-spacing-24) 0}
+  .rvt-billboard__media img{height:auto}
 }
-@container (max-width:799px){
+@container (max-width:639px){
   /* Stacked = the component's Mobile mode, whatever the screen size: the tokens that have a Mobile value in Figma (spacing/responsive/xs, /64, type size 26 and the 24-32 line height)
      take that value here, the same values generated/rivet-tokens.css gives them below 768px. So a billboard squeezed into a narrow column on a wide screen still gets Mobile type and spacing. */
   .rvt-billboard,.rvt-billboard--reversed{display:flex;flex-direction:column;align-items:stretch;
     --rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-2xl:var(--rvt-spacing-48);--rvt-type-size-responsive-20-26:var(--rvt-type-size-20);--rvt-type-line-height-responsive-24-32:var(--rvt-type-line-height-24)}
-  .rvt-billboard__media,.rvt-billboard--reversed .rvt-billboard__media{order:0;padding:var(--rvt-spacing-20) var(--rvt-spacing-20) 0}
+  .rvt-billboard__media,.rvt-billboard--reversed .rvt-billboard__media{order:0;padding:var(--rvt-spacing-20) var(--rvt-spacing-20) 0} /* stacked: framed spacing/20 top and sides */
   /* Stacked image: full width at 3:2, the shape the feature card and the Mobile feature hero use, so a tablet-width column gets a banner instead of a giant square. */
   .rvt-billboard__media img{aspect-ratio:3/2}
   .rvt-billboard__content,.rvt-billboard--reversed .rvt-billboard__content{padding:0}
@@ -3715,18 +3727,6 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 /* PREVIEW 2026-12-11 (Index Page only). */
 /* Stats: tags are kept for eyebrows and metadata, so the label uses heading/xs/strong in text/brand. Stickers stay on by default. */
 .lp .rvt-stat__label{font:var(--rvt-font-heading-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-brand)}
-/* Billboard: picture flush to the panel edges at full height. Under 1100px of row width the picture slims to 40% and the type goes to its Mobile size. */
-.lp-bb-flush .rvt-billboard{align-items:stretch}
-.lp-bb-flush .rvt-billboard__media,.lp-bb-flush .rvt-billboard--reversed .rvt-billboard__media{padding:0}
-.lp-bb-flush .rvt-billboard__media img{height:100%}
-.lp-bb-flush .rvt-billboard__content{align-self:end}
-@container (max-width:1099px){
-  /* Tablet step: the picture is 40% of the panel (2 : 3) and the billboard takes its Mobile type and spacing (title 20 / 24, spacing/responsive/xs = 24), so long copy still fits. */
-  .lp-bb-flush .rvt-billboard{grid-template-columns:minmax(0,2fr) minmax(0,3fr);
-    --rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-type-size-responsive-20-26:var(--rvt-type-size-20);--rvt-type-line-height-responsive-24-32:var(--rvt-type-line-height-24)}
-  .lp-bb-flush .rvt-billboard--reversed{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
-  .lp-bb-flush .rvt-billboard__title{font-size:var(--rvt-type-size-responsive-20-26);line-height:var(--rvt-type-line-height-responsive-24-32)}
-}
 /* FEATURE GRID OPTIONS (review 2026-12-11). 1 to 4 rvt-card-feature cards, same cards and CMS fields in every option.
    Each option is ONE grid modifier class; the template sets each card's Orientation from the option and the card count (editors never pick it).
    Every step is measured on the row's own width, so the same rules work on a single-column page and beside the side menu.
@@ -3743,7 +3743,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
    3 --three (Even)  3 cards H V V / 4 cards H H H H
         3 cards: three across at 900px+ with no side menu, otherwise the lead goes across the top. 4 cards: two by two.
    4 --rows       all Horizontal, one card per row at every width.
-   5 All vertical  no modifier: the standard card grid (three across, two beside the side menu). Suggested for Card Grid pages; 1 is suggested for Index pages. */
+   5 All vertical  the standard card grid (three across, two beside the side menu); 4 cards always sit two by two. Suggested for Card Grid pages; 1 is suggested for Index pages. */
 @media (min-width:768px){
 @container (min-width:600px){
   :is(.rvt-section-intro__grid--lead-top,.rvt-section-intro__grid--lead-side,.rvt-section-intro__grid--three){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -3770,6 +3770,8 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 }
 }
 body.is-frame .rvt-section-intro__grid.rvt-section-intro__grid--rows{grid-template-columns:minmax(0,1fr)}
+/* All vertical, exactly 4 cards: two by two (never three plus one left alone). */
+@container (min-width:900px){body.is-frame .rvt-section-intro__grid.rvt-section-intro__grid--vertical:has(>li:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Card fix: a Horizontal card that is stacked (under 520px wide) in an equal-height row keeps its picture and text together at the top, like a Vertical card. */
 .rvt-card-feature--horizontal{align-content:flex-start}
 /* Review bar (preview chrome only, not part of Rivet). */
@@ -3781,6 +3783,12 @@ body.is-frame .rvt-section-intro__grid.rvt-section-intro__grid--rows{grid-templa
 .review-bar button[aria-pressed="true"]{background:#fff;color:#111;border-color:#fff}
 .review-bar button:disabled{opacity:.35;cursor:default}
 .review-bar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.review-bar__toggle{display:none}
+@media (max-width:767px){
+  .review-bar{left:8px;bottom:8px;max-width:calc(100vw - 88px)}
+  .review-bar .review-bar__toggle{display:block}
+  .review-bar:not(.is-open) .review-bar__group{display:none}
+}
 /* Horizontal feature card, 520 to 831px wide: the picture column is at least square (was 650:467), so it holds its own beside the text. */
 @container cf (min-width:520px) and (max-width:831px){
   .rvt-card-feature--horizontal .rvt-card-feature__media{aspect-ratio:1/1}
@@ -8249,7 +8257,7 @@ body.is-frame .rvt-section-intro__grid.rvt-section-intro__grid--rows{grid-templa
       const bar = document.createElement('div');
       bar.className = 'review-bar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Review options');
       const group = (label, key, opts) => `<div class="review-bar__group"><span class="review-bar__label">${label}</span>${opts.map(o => `<button type="button" data-key="${key}" data-val="${o[0]}">${o[1]}</button>`).join('')}</div>`;
-      bar.innerHTML = group('Grid', 'grid', Object.entries(INDEX_GRIDS).map(([id, g], i) => [id, (i + 1) + '. ' + g.name]))
+      bar.innerHTML = '<button type="button" class="review-bar__toggle" aria-expanded="false">Options</button>' + group('Grid', 'grid', Object.entries(INDEX_GRIDS).map(([id, g], i) => [id, (i + 1) + '. ' + g.name]))
         + group('Cards', 'cards', [['2', '2'], ['3', '3'], ['4', '4']])
         + group('Page', 'nav', [['0', 'Single column'], ['1', 'With side menu']])
         + group('Lead title', 'lead', [['std', 'Standard'], ['lg', 'Larger']]);
@@ -8260,10 +8268,11 @@ body.is-frame .rvt-section-intro__grid.rvt-section-intro__grid--rows{grid-templa
         Object.values(INDEX_GRIDS).forEach(o => grid.classList.toggle(o.cls, o === g));
         grid.classList.toggle('is-lead-lg', st.lead === 'lg');
         grid.querySelectorAll(':scope > li > .rvt-card-feature').forEach((c, i) => { const o = indexGridCards(g, +st.cards)[i]; c.classList.toggle('rvt-card-feature--horizontal', o === 'horizontal'); c.classList.toggle('rvt-card-feature--vertical', o === 'vertical'); });
-        bar.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', String(st[b.dataset.key] === b.dataset.val)); if (b.dataset.key === 'lead') b.disabled = !g.lead || +st.cards < 3; });
+        bar.querySelectorAll('button[data-key]').forEach(b => { b.setAttribute('aria-pressed', String(st[b.dataset.key] === b.dataset.val)); if (b.dataset.key === 'lead') b.disabled = !g.lead || +st.cards < 3; });
       };
       bar.addEventListener('click', e => {
         const b = e.target.closest('button'); if (!b || b.disabled) return;
+        if (b.classList.contains('review-bar__toggle')) { const open = bar.classList.toggle('is-open'); b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Close' : 'Options'; return; }
         st[b.dataset.key] = b.dataset.val;
         if (b.dataset.key === 'nav' || b.dataset.key === 'cards') { location.search = url(); return; } /* the side menu and the card list are built on load */
         history.replaceState(null, '', url()); paint();
