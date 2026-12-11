@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" class="rvt-theme-light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: Hero – Statement, 80px headline and full-bleed photo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
+<link rel="stylesheet" href="generated/rivet-tokens.css">
+<link rel="stylesheet" href="generated/rivet-tokens-aliases.css">
+<style>
+html,body{margin:0;background:var(--rvt-background-default);color:var(--rvt-text-default);font-family:var(--rvt-font-family-sans)}
+body{overflow-x:clip}
+/* Page gutters, the same as the dochub layouts: 16px phones, 24px from 768px; content up to 1392px, centered. */
+:root{--gutter-l:var(--rvt-spacing-16);--gutter-r:var(--rvt-spacing-16);--hero-bleed-l:var(--gutter-l);--hero-bleed-r:var(--gutter-r)}
+@media (min-width:768px){:root{--gutter-l:var(--rvt-spacing-24);--gutter-r:var(--rvt-spacing-24);--hero-bleed-l:0px;--hero-bleed-r:0px}}
+.page{box-sizing:border-box;max-width:calc(1392px + var(--gutter-l) + var(--gutter-r));margin-inline:auto;padding-inline:var(--gutter-l) var(--gutter-r)}
+
+/* ===== Hero – Statement: the live dochub CSS, copied as is ===== */
+@container (max-width:767px){.rvt-hero-feature .rvt-hero-feature__photo,.rvt-hero-statement .rvt-hero-statement__photos{margin-inline:calc(var(--hero-bleed-l) * -1) calc(var(--hero-bleed-r) * -1)}}
+.rvt-hero-statement-wrap{container-type:inline-size}
+.rvt-hero-statement{box-sizing:border-box;padding:0 0 var(--rvt-spacing-responsive-md);background:var(--rvt-background-default)}
+.rvt-hero-statement__text{display:flex;flex-direction:column;align-items:center;padding:var(--rvt-spacing-responsive-5xl) 0 var(--rvt-spacing-responsive-lg);text-align:center;overflow-wrap:break-word}
+.rvt-hero-statement__meta{margin:0;padding-bottom:var(--rvt-spacing-8);color:var(--rvt-text-brand);
+  font:var(--rvt-font-tag-md-caps);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-xl);text-transform:uppercase}
+.rvt-hero-statement__title{width:100%;margin:0;color:var(--rvt-text-brand);
+  font:var(--rvt-font-display-2xl-caps);font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase}
+.rvt-hero-statement__body{max-width:var(--rvt-layout-reading-width);margin:0;padding-top:var(--rvt-spacing-24);color:var(--rvt-text-default);
+  font:var(--rvt-font-body-md-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-hero-statement__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rvt-spacing-16);padding-top:var(--rvt-spacing-responsive-lg)}
+/* rvt-link, Extra-large (the same buttons as every hero): component/button/height-xl, spacing/16 sides, spacing/8 to the 16px arrow. Focus: 2px border/accent-strong, 2px outside.
+   Strong: background/brand, text and arrow on-brand-alt; hover background/accent. Normal: 1px border/accent drawn inside, text/accent, icon/accent;
+   hover border/accent-strong, text/brand-strong, icon/accent-strong. 150ms ease-out. */
+.rvt-hero-statement__button{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rvt-spacing-8);height:var(--rvt-component-button-height-xl);padding:0 var(--rvt-spacing-16);
+  box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent);color:var(--rvt-text-accent);text-decoration:none;white-space:nowrap;
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);
+  transition:box-shadow var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard),background-color var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-statement__button svg{display:block;flex:none;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:var(--rvt-icon-accent);transition:fill var(--rvt-motion-duration-fast) var(--rvt-motion-easing-standard)}
+.rvt-hero-statement__button:hover{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-border-accent-strong);color:var(--rvt-text-brand-strong)}
+.rvt-hero-statement__button:hover svg{fill:var(--rvt-icon-accent-strong)}
+.rvt-hero-statement__button--strong,.rvt-hero-statement__button--strong:hover{box-shadow:none;background:var(--rvt-background-brand);color:var(--rvt-text-knockout)}
+.rvt-hero-statement__button--strong svg,.rvt-hero-statement__button--strong:hover svg{fill:var(--rvt-icon-knockout)}
+.rvt-hero-statement__button--strong:hover{background:var(--rvt-background-accent)}
+.rvt-hero-statement__button:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-hero-statement__media{position:relative}
+.rvt-hero-statement__photos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none}
+.rvt-hero-statement__photo{margin:0}
+.rvt-hero-statement__photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:var(--image-focus,50% 0%)}
+.rvt-hero-statement--single .rvt-hero-statement__photo img{aspect-ratio:2/1}
+/* Card: component/hero/background (re-themes: brand/main Light, base/dark Dark, brand/dark Crimson), shadow/sm, spacing/16 padding.
+   48px megaphone sticker (Crimson, with container; the same in every theme) beside the text, spacing/8 apart; the text column starts spacing/4 down.
+   Tag tag/sm/regular text/on-brand-fixed, 2px optical inset, spacing/4 below. Title action/lg/strong text/on-brand-fixed, up to 3 lines; 12px arrow icon/on-brand-fixed, spacing/16 to its right.
+   The whole card is the link. Hover anywhere on the card: the title turns component/hero/text-hover and takes the browser's default underline, instantly.
+   Focus: 2px border/accent-strong ring, 2px outside the card. */
+.rvt-hero-statement__card{position:absolute;right:0;bottom:0;z-index:1;box-sizing:border-box;display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);
+  width:700px;max-width:100%;padding:var(--rvt-spacing-16);background:var(--rvt-component-hero-background);box-shadow:var(--rvt-shadow-sm)}
+.rvt-hero-statement__card:has(.rvt-hero-statement__card-link:focus-visible){outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
+.rvt-hero-statement__sticker{flex:none;display:block;width:48px;height:48px;border-radius:var(--rvt-border-radius-full);background:var(--rvt-color-brand-light);color:var(--rvt-color-brand-main)}
+.rvt-hero-statement__sticker svg{display:block;width:100%;height:100%}
+.rvt-hero-statement__sticker .fill{fill:var(--rvt-color-base-ultra-light)}
+.rvt-hero-statement__sticker .art{fill:currentColor}
+.rvt-hero-statement__card-body{flex:1 1 0;min-width:0;padding-top:var(--rvt-spacing-4)}
+.rvt-hero-statement__card-tag{margin:0;padding:0 0 var(--rvt-spacing-4) 2px;color:var(--rvt-text-on-brand-fixed);
+  font:var(--rvt-font-tag-sm-regular);font-stretch:var(--rvt-font-width-normal);letter-spacing:var(--rvt-font-tracking-sm)}
+.rvt-hero-statement__card-head{display:flex;align-items:flex-start;gap:var(--rvt-spacing-16)}
+.rvt-hero-statement__card-title{flex:1 1 0;min-width:0;max-width:750px;margin:0;padding-top:1px;color:var(--rvt-text-on-brand-fixed);
+  font:var(--rvt-font-action-lg-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-hero-statement__card-link{color:inherit;text-decoration:none;outline:none}
+.rvt-hero-statement__card-link::after{content:"";position:absolute;inset:0}
+.rvt-hero-statement__card-link-text{position:relative;z-index:2}
+.rvt-hero-statement__card:hover .rvt-hero-statement__card-link-text{color:var(--rvt-component-hero-text-hover);text-decoration:underline}
+.rvt-hero-statement__card-arrow{flex:none;display:flex;align-items:center;justify-content:center;height:var(--rvt-size-icon-lg)}
+.rvt-hero-statement__card-arrow svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:var(--rvt-icon-on-brand-fixed)}
+@container (max-width:767px){
+  /* Mobile mode, whatever the screen size: the tokens with a Mobile value take it here, the same values generated/rivet-tokens.css gives them below 768px.
+     spacing/responsive/md top and bottom (32px). Text centered from the top; buttons side by side and centered when both fit on one line, otherwise they wrap and stack, each hugging its label, spacing/responsive/md above (32px).
+     Photos spacing/responsive/xs above (24px): Single one 8:5 photo; Double two squares side by side; Triple two squares, then one below at the same size.
+     Card below the photos, spacing/8 above, full width; sticker above the text, spacing/8 below it. */
+  .rvt-hero-statement{--rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-spacing-responsive-md:var(--rvt-spacing-32);--rvt-spacing-responsive-lg:var(--rvt-spacing-36);--rvt-spacing-responsive-5xl:var(--rvt-spacing-96);
+    --rvt-type-size-responsive-36-68:36px;--rvt-type-line-height-responsive-36-68:var(--rvt-type-line-height-36);--rvt-type-size-responsive-18-20:var(--rvt-type-size-18);--rvt-type-line-height-responsive-24-28:var(--rvt-type-line-height-24);padding:var(--rvt-spacing-responsive-md) 0}
+  .rvt-hero-statement__text{padding:0}
+  .rvt-hero-statement__title{font-size:var(--rvt-type-size-responsive-36-68);line-height:var(--rvt-type-line-height-responsive-36-68)}
+  .rvt-hero-statement__body{padding-top:var(--rvt-spacing-20);font-size:var(--rvt-type-size-responsive-18-20);line-height:var(--rvt-type-line-height-responsive-24-28)}
+  .rvt-hero-statement__actions{padding-top:var(--rvt-spacing-responsive-md)}
+  .rvt-hero-statement__media{display:flex;flex-direction:column;gap:var(--rvt-spacing-8);padding-top:var(--rvt-spacing-responsive-xs)}
+  .rvt-hero-statement__photos{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rvt-hero-statement--single .rvt-hero-statement__photos{grid-template-columns:minmax(0,1fr)}
+  .rvt-hero-statement--single .rvt-hero-statement__photo img{aspect-ratio:8/5}
+  .rvt-hero-statement__card{position:relative;right:auto;bottom:auto;flex-direction:column;width:100%;gap:var(--rvt-spacing-8)}
+  .rvt-hero-statement__card-body{flex:none;width:100%;padding-top:0}
+}
+/* Fluid type, the same rule as every hero: Mobile size at 375px of hero width up to the Desktop size at 1024px or more, in a straight line, always a whole pixel,
+   line height snapped to the 4px grid. It follows the hero's own width, not the screen. Browsers without round() keep the two fixed sizes. The tag stays 14 / 20px at every width. */
+@supports (font-size:round(nearest,1px,1px)){
+  /* Headline display/2xl/caps, 36px up to 68px; line height equals the size, rounded up to the 4px grid (36/36, 50/52, 68/68). */
+  .rvt-hero-statement__title{--hst-title:round(nearest,clamp(36px,calc(36px + (100cqi - 375px) * 0.0493066),68px),1px);
+    font-size:var(--hst-title);line-height:round(up,var(--hst-title),4px)}
+  /* Body body/md/regular, 18px up to 20px (18/24, 19/28, 20/28). */
+  .rvt-hero-statement__body{--hst-body:round(nearest,clamp(18px,calc(18px + (100cqi - 375px) * 0.0030817),20px),1px);
+    font-size:var(--hst-body);line-height:round(nearest,calc(var(--hst-body) * 1.4),4px)}
+}
+@media (prefers-reduced-motion:reduce){.rvt-hero-statement__button,.rvt-hero-statement__button svg{transition:none}}
+
+/* ===== PROPOSAL 1: headline size set by the component from the headline's length =====
+   The component counts the headline's characters and adds one class:
+   40 or fewer  -> rvt-hero-statement--title-lg : 36px on phones up to 80px at 1024px+ of hero width (line height 80)
+   41 or more   -> no class                     : today's 36px up to 68px
+   New token needed: type/size/responsive/36-80 (and line height 36-80). */
+.rvt-hero-statement__title{text-wrap:balance}
+@supports not (font-size:round(nearest,1px,1px)){
+  @container (min-width:768px){.rvt-hero-statement--title-lg .rvt-hero-statement__title{font-size:80px;line-height:80px}}
+}
+@supports (font-size:round(nearest,1px,1px)){
+  .rvt-hero-statement--title-lg .rvt-hero-statement__title{--hst-title:round(nearest,clamp(36px,calc(36px + (100cqi - 375px) * 0.0677966),80px),1px)}
+}
+
+/* ===== PROPOSAL 2: full-bleed photos (rvt-hero-statement--bleed) =====
+   From 768px of hero width the photo row breaks out of the page gutters to the screen edges, up to 2560px wide, then stops and centers.
+   Text and the card stay on the content grid. Photos never grow taller than 720px: extra width crops from the bottom (object-fit: cover, top-middle kept).
+   Phones already run photos edge to edge (rule above), so nothing changes there. */
+@container (min-width:768px){
+  .rvt-hero-statement--bleed .rvt-hero-statement__photos{width:min(100vw,2560px);margin-inline:calc(50% - min(50vw,1280px))}
+  .rvt-hero-statement--bleed .rvt-hero-statement__photo img{max-height:720px}
+}
+
+/* ===== Review bar (preview only, not part of the component) ===== */
+.rb{position:sticky;top:0;z-index:10;background:var(--rvt-background-default);border-bottom:1px solid var(--rvt-color-base-light);box-shadow:var(--rvt-shadow-sm)}
+.rb__in{box-sizing:border-box;max-width:calc(1392px + 48px);margin:auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end}
+.rb__grp{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rb__lbl{font:var(--rvt-font-tag-sm-regular);letter-spacing:var(--rvt-font-tracking-sm);text-transform:uppercase;color:var(--rvt-text-default)}
+.rb__seg{display:flex;flex-wrap:wrap}
+.rb__seg button{font:600 14px/20px var(--rvt-font-family-sans);padding:6px 12px;border:1px solid var(--rvt-color-base-main);background:var(--rvt-background-default);color:var(--rvt-text-strong);cursor:pointer;margin-left:-1px}
+.rb__seg button:first-child{margin-left:0}
+.rb__seg button[aria-pressed="true"]{background:var(--rvt-color-brand-main);border-color:var(--rvt-color-brand-main);color:#fff;position:relative;z-index:1}
+.rb__seg button:focus-visible,.rb input:focus-visible{outline:2px solid var(--rvt-color-brand-dark);outline-offset:2px;position:relative;z-index:2}
+.rb__head{flex:1 1 380px}
+.rb input{box-sizing:border-box;width:100%;font:16px/24px var(--rvt-font-family-sans);padding:6px 10px;border:1px solid var(--rvt-color-base-main)}
+.rb__count{font:14px/20px var(--rvt-font-family-sans);color:var(--rvt-text-default)}
+.rb__count b{color:var(--rvt-color-brand-main)}
+
+/* Review notes under the hero (preview only) */
+.notes{box-sizing:border-box;max-width:calc(1392px + 48px);margin:64px auto 96px;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.note{border:1px solid var(--rvt-color-base-light);padding:20px 24px;background:var(--rvt-color-brand-ultra-light)}
+.note h2{margin:0 0 12px;font:700 18px/24px var(--rvt-font-family-sans);color:var(--rvt-text-strong)}
+.note p,.note li{font:16px/24px var(--rvt-font-family-sans);margin:0 0 8px}
+.note ul{margin:0;padding-left:20px}
+.meter{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--rvt-font-family-sans)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.ok{background:var(--rvt-color-status-success-main)}.warn{background:var(--rvt-color-status-warning-main)}.bad{background:var(--rvt-color-status-danger-main)}
+code{font:14px/20px var(--rvt-font-family-mono);background:#fff;padding:1px 4px}
+</style>
+</head>
+<body>
+<div class="rb" role="region" aria-label="Preview options">
+  <div class="rb__in">
+    <div class="rb__grp rb__head">
+      <label class="rb__lbl" for="hl">Headline (type to test)</label>
+      <input id="hl" maxlength="120" autocomplete="off">
+      <span class="rb__count" id="count" aria-live="polite"></span>
+    </div>
+    <div class="rb__grp"><span class="rb__lbl" id="l-ex">Examples</span>
+      <div class="rb__seg" role="group" aria-labelledby="l-ex" data-k="ex">
+        <button type="button" data-v="short">Short</button><button type="button" data-v="limit">40 chars</button><button type="button" data-v="long">Too long</button></div></div>
+    <div class="rb__grp"><span class="rb__lbl" id="l-ph">Photo</span>
+      <div class="rb__seg" role="group" aria-labelledby="l-ph" data-k="bleed">
+        <button type="button" data-v="0">Contained (today)</button><button type="button" data-v="1">Full bleed</button></div></div>
+    <div class="rb__grp"><span class="rb__lbl" id="l-la">Layout</span>
+      <div class="rb__seg" role="group" aria-labelledby="l-la" data-k="layout">
+        <button type="button" data-v="single">Single</button><button type="button" data-v="double">Double</button><button type="button" data-v="triple">Triple</button></div></div>
+    <div class="rb__grp"><span class="rb__lbl" id="l-ru">Headline rule</span>
+      <div class="rb__seg" role="group" aria-labelledby="l-ru" data-k="rule">
+        <button type="button" data-v="0">Off (always 68)</button><button type="button" data-v="1">On (80 if short)</button></div></div>
+    <div class="rb__grp"><span class="rb__lbl" id="l-ca">Card</span>
+      <div class="rb__seg" role="group" aria-labelledby="l-ca" data-k="card">
+        <button type="button" data-v="1">Show</button><button type="button" data-v="0">Hide</button></div></div>
+  </div>
+</div>
+
+<main>
+  <div class="page"><div class="rvt-hero-statement-wrap" id="hero"></div></div>
+
+  <div class="notes">
+    <section class="note" aria-labelledby="n1">
+      <h2 id="n1">Right now</h2>
+      <p id="nowSize"></p>
+      <div class="meter" id="meter"></div>
+      <p id="meterTxt"></p>
+    </section>
+    <section class="note" aria-labelledby="n2">
+      <h2 id="n2">About the sample photos</h2>
+      <p>These are the dochub's own photos: 1392px wide for Single, 692px for Double and 460px for Triple. They were sized for a contained hero, so they look soft at full bleed. That's the problem the upload rule solves.</p>
+      <p>Real full-bleed uploads would be at least 2400px wide and served in several sizes, so each screen gets a sharp file.</p>
+    </section>
+    <section class="note" aria-labelledby="n3">
+      <h2 id="n3">How the developer builds it</h2>
+      <ul>
+        <li><b>Headline rule:</b> the component's template counts the headline's characters and adds <code>rvt-hero-statement--title-lg</code> when it's 40 or fewer. Editors do nothing.</li>
+        <li><b>Full bleed:</b> one CSS rule lets the photo row reach the screen edges, up to 2560px wide and 720px tall.</li>
+        <li><b>Sharp photos:</b> <code>srcset</code> with 800, 1600, 2400 and 3200px versions, in WebP or AVIF.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const MEG = {fill:'M52 19h6v8.252c3.026 2.177 5 5.732 5 9.748 0 4.016-1.974 7.57-5 9.748V55h-6v-1.774l-18-5.87v5.463l1.923 5.128c.735 1.96-.714 4.053-2.809 4.053h-4.807L25 53.181V46h-3a3 3 0 0 1-3-3v-.1a5.002 5.002 0 0 1-4-4.9v-2a5.002 5.002 0 0 1 4-4.9V31a3 3 0 0 1 3-3h7.841L52 20.774V19Z', art:'M52 19h6v8.252c3.026 2.177 5 5.732 5 9.748 0 4.016-1.974 7.57-5 9.748V55h-6v-1.774l-18-5.87v5.463l1.923 5.128c.735 1.96-.714 4.053-2.809 4.053h-4.807L25 53.181V46h-3a3 3 0 0 1-3-3v-.1a5.002 5.002 0 0 1-4-4.9v-2a5.002 5.002 0 0 1 4-4.9V31a3 3 0 0 1 3-3h7.841L52 20.774V19Zm2 2v32h2V21h-2Zm-2 1.878-21 6.848v14.548l21 6.848V22.878ZM29 44V30h-7a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h7Zm.841 2H27v6.819L29.693 60h3.421a1 1 0 0 0 .936-1.351L32 53.18v-6.477L29.841 46ZM19 33.17A3.001 3.001 0 0 0 17 36v2c0 1.306.835 2.417 2 2.83v-7.66Zm39 10.971A9.968 9.968 0 0 0 61 37a9.969 9.969 0 0 0-3-7.142v14.283ZM27 34h-4v-2h4v2Zm0 4h-4v-2h4v2Zm0 4h-4v-2h4v2Z'};
+  const A16 = 'M1 7.00001L11.8439 7.00001L7.73661 2.14595L9.26339 0.854065L15.31 8.00001L9.26339 15.1459L7.73661 13.8541L11.8439 9.00001L1 9.00001L1 7.00001Z', A12 = 'M11.6768 6L6.65039 11.585L5.34961 10.415L8.53516 6.875H0.625V5.125H8.53516L5.34961 1.58496L6.65039 0.415039L11.6768 6Z';
+  const LIMIT = 40;
+  const EX = {
+    short: 'Your Hoosier story starts here',
+    limit: 'Find your place and purpose at IU today',
+    long:  'Explore more than 200 majors and a campus community ready to welcome you'
+  };
+  const PHOTOS = {
+    single: [{src:'img/index-hero-statement-single.webp', w:1392, h:696}],
+    double: [{src:'img/index-hero-statement-double-01.webp', w:692, h:692},{src:'img/index-hero-statement-double-02.webp', w:692, h:692}],
+    triple: [{src:'img/index-hero-statement-triple-01.webp', w:460, h:460},{src:'img/index-hero-statement-triple-02.webp', w:460, h:460},{src:'img/index-hero-statement-triple-03.webp', w:460, h:460}]
+  };
+  const q = new URLSearchParams(location.search);
+  const S = {
+    title: q.get('title') || EX.short,
+    bleed: q.get('bleed') ?? '1',
+    layout: ['single','double','triple'].includes(q.get('layout')) ? q.get('layout') : 'single',
+    rule: q.get('rule') ?? '1',
+    card: q.get('card') ?? '1'
+  };
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const hero = document.getElementById('hero');
+
+  // The component's own logic: count characters, pick the headline size class.
+  const titleClass = t => (S.rule === '1' && [...t.trim()].length <= LIMIT) ? ' rvt-hero-statement--title-lg' : '';
+
+  function render(){
+    const t = S.title;
+    const cls = `rvt-hero-statement rvt-hero-statement--${S.layout}${titleClass(t)}${S.bleed === '1' ? ' rvt-hero-statement--bleed' : ''}`;
+    hero.innerHTML = `<div class="${cls}">
+      <div class="rvt-hero-statement__text">
+        <p class="rvt-hero-statement__meta">IU Bloomington</p>
+        <h1 class="rvt-hero-statement__title">${esc(t)}</h1>
+        <p class="rvt-hero-statement__body">Explore more than 200 majors, a campus built for discovery and a community ready to welcome you in fall 2027.</p>
+        <div class="rvt-hero-statement__actions">
+          <a class="rvt-hero-statement__button rvt-hero-statement__button--strong" href="#hero">Explore programs<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${A16}"/></svg></a>
+          <a class="rvt-hero-statement__button" href="#hero">Plan a visit<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${A16}"/></svg></a>
+        </div>
+      </div>
+      <div class="rvt-hero-statement__media">
+        <ul class="rvt-hero-statement__photos" role="list">${PHOTOS[S.layout].map((p,i) => `<li><figure class="rvt-hero-statement__photo"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="Sample campus photo ${i+1}"></figure></li>`).join('')}</ul>
+        ${S.card === '1' ? `<article class="rvt-hero-statement__card">
+          <span class="rvt-hero-statement__sticker"><svg viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path class="fill" d="${MEG.fill}"/><path class="art" d="${MEG.art}"/></svg></span>
+          <div class="rvt-hero-statement__card-body">
+            <p class="rvt-hero-statement__card-tag">Deadline</p>
+            <div class="rvt-hero-statement__card-head">
+              <h2 class="rvt-hero-statement__card-title"><a class="rvt-hero-statement__card-link" href="#hero"><span class="rvt-hero-statement__card-link-text">Apply by November 1 for early action and full scholarship consideration</span></a></h2>
+              <span class="rvt-hero-statement__card-arrow" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${A12}"/></svg></span>
+            </div>
+          </div>
+        </article>` : ''}
+      </div>
+    </div>`;
+    hero.querySelectorAll('img').forEach(img => img.complete ? report() : img.addEventListener('load', report, {once:true}));
+    sync(); report();
+  }
+
+  function sync(){
+    document.querySelectorAll('.rb__seg[data-k]').forEach(g => {
+      const k = g.dataset.k;
+      g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', k === 'ex' ? String(EX[b.dataset.v] === S.title) : String(S[k] === b.dataset.v)));
+    });
+    const n = [...S.title.trim()].length, inp = document.getElementById('hl');
+    if (inp.value !== S.title) inp.value = S.title;
+    const big = S.rule === '1' && n <= LIMIT;
+    document.getElementById('count').innerHTML = `${n} characters → <b>${big ? '80px headline' : '68px headline'}</b>` + (S.rule === '1' ? (big ? ` (${LIMIT - n} to spare)` : ` (over ${LIMIT}, so it steps down)`) : ' (rule off)');
+    const p = new URLSearchParams({title:S.title, bleed:S.bleed, layout:S.layout, rule:S.rule, card:S.card});
+    history.replaceState(null, '', '?' + p);
+  }
+
+  function report(){
+    const title = hero.querySelector('.rvt-hero-statement__title');
+    const img = hero.querySelector('.rvt-hero-statement__photo img');
+    if (!title || !img) return;
+    const fs = getComputedStyle(title).fontSize;
+    document.getElementById('nowSize').textContent = `Screen ${innerWidth}px wide. Headline showing at ${parseFloat(fs)}px. Each photo shows ${Math.round(img.clientWidth)}px wide.`;
+    const dpr = window.devicePixelRatio || 1, need = Math.round(img.clientWidth * dpr), have = img.naturalWidth || 0;
+    if (!have) return;
+    const r = have / need;
+    const [c, label] = r >= 1 ? ['ok','Sharp'] : r >= 0.75 ? ['warn','Slightly soft'] : ['bad','Soft'];
+    document.getElementById('meter').innerHTML = `<span class="dot ${c}" aria-hidden="true"></span>Photo quality: ${label}`;
+    document.getElementById('meterTxt').textContent = `This screen needs a ${need}px-wide file (${Math.round(img.clientWidth)}px × ${dpr} screen density). The sample file is ${have}px.` + (r < 1 ? ` A 2400px upload would cover this${need > 2400 ? ' at most sizes; 3200px covers big high-density screens' : ''}.` : '');
+  }
+
+  document.querySelectorAll('.rb__seg[data-k] button').forEach(b => b.addEventListener('click', () => {
+    const k = b.parentElement.dataset.k;
+    if (k === 'ex') S.title = EX[b.dataset.v]; else S[k] = b.dataset.v;
+    render();
+  }));
+  document.getElementById('hl').addEventListener('input', e => {
+    S.title = e.target.value || ' ';
+    const t = hero.querySelector('.rvt-hero-statement__title'), h = hero.querySelector('.rvt-hero-statement');
+    t.textContent = S.title;
+    h.classList.toggle('rvt-hero-statement--title-lg', !!titleClass(S.title));
+    sync(); report();
+  });
+  addEventListener('resize', report);
+  render();
+})();
+</script>
+</body>
+</html>
