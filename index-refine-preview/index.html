@@ -3730,39 +3730,43 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 /* FEATURE GRID OPTIONS (review 2026-12-11). 1 to 4 rvt-card-feature cards, same cards and CMS fields in every option.
    Each option is ONE grid modifier class; the template sets each card's Orientation from the option and the card count (editors never pick it).
    Every step is measured on the row's own width, so the same rules work on a single-column page and beside the side menu.
-   Always: phones (under 768px) and rows under 600px show one card per row. 1 card = one Horizontal card across. 2 cards = two Horizontal cards side by side.
-   A Horizontal card stacks like a Vertical one whenever it is under 520px wide, which is what lets one set of cards serve every width.
-   1 --lead-side  3 cards V H H / 4 cards V H H H
+   A Horizontal card stacks like a Vertical one whenever it is under 520px wide. That is what lets one set of cards serve every width.
+   Always: phones (under 768px) and rows under 600px show one card per row. 1 card = one Horizontal card across.
+           2 cards = two Horizontal cards, side by side at 1044px+ (each stays a side-by-side card), one per row below that.
+   1 --lead-top (Jenn, 2026-12-11)  3 cards H V V / 4 cards H V V H
+        3 cards: lead across the top, two below.
+        4 cards, single column at 900px+: lead across the top, three below (card 4 is under 520px there, so it stacks and matches cards 2 and 3).
+        4 cards beside the side menu, or under 900px: lead across the top, two below, card 4 across the bottom.
+   2 --lead-side  3 cards V H H / 4 cards V H H H
         1044px+: the lead fills the left half, the others stack on the right at equal heights.
         600 to 1043: 3 cards = lead across the top (2:1 picture), two below. 4 cards = two by two.
-   2 --lead-top   3 cards H V V / 4 cards H V V V
-        3 cards, 600px+: lead across the top, two below. 4 cards, 1044px+: lead across the top, three below. 4 cards, 600 to 1043: two by two.
    3 --three (Even)  3 cards H V V / 4 cards H H H H
-        3 cards: three across at 900px+ with no side menu, otherwise the lead goes across the top. 4 cards: two by two at 600px+.
-   4 --rows       all Horizontal, one card per row at every width. */
+        3 cards: three across at 900px+ with no side menu, otherwise the lead goes across the top. 4 cards: two by two.
+   4 --rows       all Horizontal, one card per row at every width.
+   5 All vertical  no modifier: the standard card grid (three across, two beside the side menu). Suggested for Card Grid pages; 1 is suggested for Index pages. */
 @media (min-width:768px){
 @container (min-width:600px){
-  :is(.rvt-section-intro__grid--lead-side,.rvt-section-intro__grid--lead-top,.rvt-section-intro__grid--three){grid-template-columns:repeat(2,minmax(0,1fr))}
-  :is(.rvt-section-intro__grid--lead-side,.rvt-section-intro__grid--lead-top,.rvt-section-intro__grid--three)>li:only-child{grid-column:1 / -1}
+  :is(.rvt-section-intro__grid--lead-top,.rvt-section-intro__grid--lead-side,.rvt-section-intro__grid--three){grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(.rvt-section-intro__grid--lead-top,.rvt-section-intro__grid--lead-side,.rvt-section-intro__grid--three)>li:only-child{grid-column:1 / -1}
   :is(.rvt-section-intro__grid--lead-top,.rvt-section-intro__grid--three)>li:first-child:nth-last-child(3){grid-column:1 / -1}
+  .rvt-section-intro__grid--lead-top>li:first-child:nth-last-child(4),.rvt-section-intro__grid--lead-top>li:nth-child(4){grid-column:1 / -1}
 }
 @container (min-width:600px) and (max-width:1043px){
+  :is(.rvt-section-intro__grid--lead-top,.rvt-section-intro__grid--lead-side,.rvt-section-intro__grid--three)>li:first-child:nth-last-child(2),:is(.rvt-section-intro__grid--lead-top,.rvt-section-intro__grid--lead-side,.rvt-section-intro__grid--three)>li:nth-child(2):last-child{grid-column:1 / -1}
   .rvt-section-intro__grid--lead-side>li:first-child:nth-last-child(3){grid-column:1 / -1}
   .rvt-section-intro__grid--lead-side>li:first-child:nth-last-child(3) .rvt-card-feature__media{aspect-ratio:2/1}
 }
 @container (min-width:900px){
-  body:not(.has-rail) .rvt-section-intro__grid--three:has(>li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
-  body:not(.has-rail) .rvt-section-intro__grid--three>li:first-child:nth-last-child(3){grid-column:auto}
+  body:not(.has-rail) :is(.rvt-section-intro__grid--three:has(>li:nth-child(3):last-child),.rvt-section-intro__grid--lead-top:has(>li:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}
+  body:not(.has-rail) .rvt-section-intro__grid--three>li:first-child:nth-last-child(3),body:not(.has-rail) .rvt-section-intro__grid--lead-top>li:nth-child(4){grid-column:auto}
 }
 @container (min-width:1044px){
   .rvt-section-intro__grid--lead-side:has(>li:nth-child(3)){grid-auto-rows:1fr} /* the stacked cards are always the same height */
   .rvt-section-intro__grid--lead-side>li:first-child:nth-last-child(3){grid-row:span 2}
   .rvt-section-intro__grid--lead-side>li:first-child:nth-last-child(4){grid-row:span 3}
   .rvt-section-intro__grid--lead-side>li:first-child:nth-last-child(n+3) .rvt-card-feature__media{flex:1 1 auto} /* the lead picture takes the extra height, so its text hugs the bottom */
-  body.is-frame .rvt-section-intro__grid.rvt-section-intro__grid--lead-top:has(>li:nth-child(4)){grid-template-columns:repeat(3,minmax(0,1fr))}
-  .rvt-section-intro__grid--lead-top>li:first-child:nth-last-child(4){grid-column:1 / -1}
   /* Optional (review toggle): the lead title steps up to display/xs/strong (26 / 32, the billboard title) in options 1 and 2. */
-  .is-lead-lg:is(.rvt-section-intro__grid--lead-side,.rvt-section-intro__grid--lead-top)>li:first-child:nth-last-child(n+3) .rvt-card-feature__title{font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
+  .is-lead-lg:is(.rvt-section-intro__grid--lead-top,.rvt-section-intro__grid--lead-side)>li:first-child:nth-last-child(n+3) .rvt-card-feature__title{font:var(--rvt-font-display-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);font-variation-settings:var(--rvt-font-axes-heading)}
 }
 }
 body.is-frame .rvt-section-intro__grid.rvt-section-intro__grid--rows{grid-template-columns:minmax(0,1fr)}
@@ -6548,12 +6552,13 @@ body.is-frame .rvt-section-intro__grid.rvt-section-intro__grid--rows{grid-templa
   const lpPlaceholder = (name, h) => `<div class="lp-ph" style="--ph-h:${h}px"><p class="lp-ph__tag">${esc(name)}</p><p class="lp-ph__note">Example not built in this guide yet</p></div>`;
   /* REVIEW 2026-12-11: feature grid options for the Index Page (exactly 3 cards). cls = the one grid modifier; cards = each card's Orientation, in CMS order. */
   const INDEX_GRIDS = (() => { const V = 'vertical', H = 'horizontal'; return {
-    a: {name: 'Lead + stack', cls: 'rvt-section-intro__grid--lead-side', cards: {3: [V, H, H], 4: [V, H, H, H]}, lead: true},
-    b: {name: 'Lead on top', cls: 'rvt-section-intro__grid--lead-top', cards: {3: [H, V, V], 4: [H, V, V, V]}, lead: true},
+    a: {name: 'Lead on top', cls: 'rvt-section-intro__grid--lead-top', cards: {3: [H, V, V], 4: [H, V, V, H]}, lead: true},
+    b: {name: 'Lead + stack', cls: 'rvt-section-intro__grid--lead-side', cards: {3: [V, H, H], 4: [V, H, H, H]}, lead: true},
     c: {name: 'Even', cls: 'rvt-section-intro__grid--three', cards: {3: [H, V, V], 4: [H, H, H, H]}, lead: false},
-    d: {name: 'Rows', cls: 'rvt-section-intro__grid--rows', cards: {}, lead: false}
+    d: {name: 'Rows', cls: 'rvt-section-intro__grid--rows', cards: {}, lead: false},
+    e: {name: 'All vertical', cls: 'rvt-section-intro__grid--vertical', all: V, cards: {}, lead: false} /* the standard card grid (Card Grid pages): no modifier rules, the normal grid steps apply */
   }; })();
-  const indexGridCards = (g, n) => g.cards[n] || Array(n).fill('horizontal'); /* 1 or 2 cards, and Rows: all Horizontal */
+  const indexGridCards = (g, n) => g.all ? Array(n).fill(g.all) : g.cards[n] || Array(n).fill('horizontal'); /* 1 or 2 cards, and Rows: all Horizontal */
   const lpSection = inner => `<section class="wrap lp-sec${/^\s*(<div class="lp-narrow">)?\s*<div class="rvt-text-block">\s*<(h2 class="rvt-text-block__h1"|div class="rvt-text-block__heading")/.test(inner) ? ' lp-sec--head' : ''}">${inner}</section>`;
   const lpNarrow = inner => lpSection(`<div class="lp-narrow">${inner}</div>`);
   /* Small builders for the components a layout uses that have no example of their own yet. Each follows its Developer spec checklist. */
