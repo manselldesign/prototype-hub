@@ -3715,13 +3715,17 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
 /* PREVIEW 2026-12-11 (Index Page only). */
 /* Stats: tags are kept for eyebrows and metadata, so the label uses heading/xs/strong in text/brand. Stickers stay on by default. */
 .lp .rvt-stat__label{font:var(--rvt-font-heading-xs-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none);color:var(--rvt-text-brand)}
-/* Billboard: picture flush to the panel edges at full height. Under 1100px of row width the picture slims to half, so the text never gets crunched. */
+/* Billboard: picture flush to the panel edges at full height. Under 1100px of row width the picture slims to 40% and the type goes to its Mobile size. */
 .lp-bb-flush .rvt-billboard{align-items:stretch}
 .lp-bb-flush .rvt-billboard__media,.lp-bb-flush .rvt-billboard--reversed .rvt-billboard__media{padding:0}
 .lp-bb-flush .rvt-billboard__media img{height:100%}
 .lp-bb-flush .rvt-billboard__content{align-self:end}
 @container (max-width:1099px){
-  .lp-bb-flush .rvt-billboard,.lp-bb-flush .rvt-billboard--reversed{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  /* Tablet step: the picture is 40% of the panel (2 : 3) and the billboard takes its Mobile type and spacing (title 20 / 24, spacing/responsive/xs = 24), so long copy still fits. */
+  .lp-bb-flush .rvt-billboard{grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+    --rvt-spacing-responsive-xs:var(--rvt-spacing-24);--rvt-type-size-responsive-20-26:var(--rvt-type-size-20);--rvt-type-line-height-responsive-24-32:var(--rvt-type-line-height-24)}
+  .lp-bb-flush .rvt-billboard--reversed{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  .lp-bb-flush .rvt-billboard__title{font-size:var(--rvt-type-size-responsive-20-26);line-height:var(--rvt-type-line-height-responsive-24-32)}
 }
 /* Lead + two (exactly 3 feature cards; card 1 Vertical, cards 2 and 3 Horizontal).
    600px or wider: two columns, the lead on top across both (picture 2:1), the other two side by side below it.
