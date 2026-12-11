@@ -4243,7 +4243,9 @@
     const extra = back.offsetHeight - 24;
     // A6: Back only gets taller when the user opens the full name; then the
     // menu moves down and the 20px gap above the title is kept.
-    if (extra > 0 && !backExpanded) after.style.paddingTop = Math.max(0, 20 - extra) + 'px';
+    // Rule (2026-12-11): a wrapped Back label pushes the menu down and the 20px gap
+    // above the title always stays. The title no longer lines up with the
+    // breadcrumbs on those pages, which is fine.
   }
   window.addEventListener('resize', () => requestAnimationFrame(alignSidenavBack));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => alignSidenavBack());
