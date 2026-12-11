@@ -118,11 +118,67 @@ body{overflow-x:clip}
 /* ===== PROPOSAL 2: full-bleed photos (rvt-hero-statement--bleed) =====
    From 768px of hero width the photo row breaks out of the page gutters to the screen edges, up to 2560px wide, then stops and centers.
    Text and the card stay on the content grid. Photos never grow taller than 720px: extra width crops from the bottom (object-fit: cover, top-middle kept).
+   With the side menu: the photos run from the menu's edge to the right edge of the screen; they never cover the menu.
    Phones already run photos edge to edge (rule above), so nothing changes there. */
+:root{--vw:100vw;--rail:0px}
 @container (min-width:768px){
-  .rvt-hero-statement--bleed .rvt-hero-statement__photos{width:min(100vw,2560px);margin-inline:calc(50% - min(50vw,1280px))}
+  .rvt-hero-statement--bleed .rvt-hero-statement__photos{--bleed-w:min(calc(var(--vw) - var(--rail)),2560px);width:var(--bleed-w);margin-inline:calc(50% - var(--bleed-w) / 2)}
   .rvt-hero-statement--bleed .rvt-hero-statement__photo img{max-height:720px}
 }
+
+/* ===== Page layout: 1 column, or 2 columns with the side menu (dochub layout rule) =====
+   2 columns from 1024px: the 280px side menu flush left, then a 1160px column with spacing/responsive/md each side (1080px of content),
+   centered beside the menu above 1440px. Under 1024px: one column, no side menu. */
+.rail{display:none}
+@media (min-width:1024px){
+  body.two{--rail:280px}
+  body.two .shell{display:grid;grid-template-columns:280px minmax(0,1fr);align-items:stretch}
+  body.two .rail{display:block}
+  body.two .rail .rvt-sidenav{min-height:100%}
+  body.two .page{max-width:1160px;padding-inline:var(--rvt-spacing-responsive-md)}
+}
+/* ---------- rvt-sidenav, drilldown (Sidenav – Drilldown page, Developer spec checklist) ----------
+   Matches the guide's own side menu (2026-12-08). Menu: 280px wide, background/default, 1px border/default on the right edge inside the width,
+   spacing/20 top, spacing/24 sides and bottom.
+   Back link: 24px tall, 12px rvt-arrow-left, spacing/4 to the label, action/sm/strong text/default (arrow icon/default).
+     Hover/focus: label and arrow text/inverse-strong, no underline (prototype v1.4 A6).
+   Section title: spacing/20 under the back link (title starts 64px down: 20 + 24 + 20), body/sm/strong (16 / 24px) text/strong, spacing/12 to its 1px border/default line (drawn inside: 36px).
+   Item: spacing/12 top and bottom, no side padding, spacing/8 to the optional 12px chevron (icon/default), then a 1px border/default line,
+     drawn inside, so each one-line item takes 44px (4px grid). Title action/sm/regular text/strong (every state stays regular weight).
+     Hover: text/accent + underline, chevron icon/accent (instant, like every link).
+     Selected (aria-current="page"): action/sm/regular text/accent + underline, no chevron; hover keeps it.
+     Focus: text/accent + underline, chevron icon/accent, 2px border/accent ring spacing/2 outside the item.
+     Chevron sits in a 20px line box so it centers on the label's first line; rows without one stop spacing/4 short of the edge.
+   Underlines use the font's own position, 1px thick. Every text style is font/width/semi-expanded (110%), set AFTER the shorthand. */
+.rvt-sidenav{box-sizing:border-box;width:280px;max-width:100%;background:var(--rvt-background-default);
+  box-shadow:inset -1px 0 0 var(--rvt-border-default);padding:var(--rvt-spacing-20) var(--rvt-spacing-24) var(--rvt-spacing-24)}
+.rvt-sidenav__back{display:flex;box-sizing:border-box;max-width:100%;align-items:flex-start;gap:var(--rvt-spacing-8);min-height:24px;padding:var(--rvt-spacing-2) 0;text-align:left;border:0;background:none;cursor:pointer;
+  color:var(--rvt-text-strong);text-decoration:none;
+  font:var(--rvt-font-action-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-sidenav__back svg{flex:none;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);margin-top:var(--rvt-spacing-4);fill:var(--rvt-icon-strong)}
+.rvt-sidenav__back:hover,.rvt-sidenav__back:focus-visible{color:var(--rvt-text-inverse-strong)}
+.rvt-sidenav__back:hover svg,.rvt-sidenav__back:focus-visible svg{fill:var(--rvt-text-inverse-strong)}
+.rvt-sidenav__menu{padding-top:var(--rvt-spacing-20)}
+.rvt-sidenav__title{margin:0;padding-bottom:var(--rvt-spacing-12);box-shadow:inset 0 -1px 0 var(--rvt-border-default);color:var(--rvt-text-strong);
+  font:var(--rvt-font-body-sm-strong);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-sidenav__title:focus{outline:none}
+.rvt-sidenav__list{list-style:none;margin:0;padding:0}
+.rvt-sidenav__list li{margin:0;padding:0;box-shadow:inset 0 -1px 0 var(--rvt-border-default)}
+.rvt-sidenav__item{position:relative;display:flex;align-items:flex-start;gap:var(--rvt-spacing-8);box-sizing:border-box;width:100%;margin:0;
+  padding:var(--rvt-spacing-12) 0;border:0;background:none;cursor:pointer;text-align:left;
+  color:var(--rvt-text-strong);text-decoration:none;
+  font:var(--rvt-font-action-sm-regular);font-stretch:var(--rvt-font-width-semi-expanded);letter-spacing:var(--rvt-font-tracking-none)}
+.rvt-sidenav__label{flex:1;min-width:0;text-underline-position:from-font;text-decoration-thickness:1px}
+.rvt-sidenav__chev{flex:none;width:12px;height:12px;margin-top:var(--rvt-spacing-4);fill:var(--rvt-icon-strong)}
+a.rvt-sidenav__item{padding-right:var(--rvt-spacing-4)}
+.rvt-sidenav__item[aria-current="page"] .rvt-sidenav__chev{display:none}
+.rvt-sidenav__item[aria-current="page"]{color:var(--rvt-text-accent)}
+.rvt-sidenav__item[aria-current="page"] .rvt-sidenav__label,.rvt-sidenav__item:hover .rvt-sidenav__label,.rvt-sidenav__item:focus-visible .rvt-sidenav__label{text-decoration:underline}
+.rvt-sidenav__item[aria-current="page"] .rvt-sidenav__chev,.rvt-sidenav__item:hover .rvt-sidenav__chev,.rvt-sidenav__item:focus-visible .rvt-sidenav__chev{fill:var(--rvt-icon-accent)}
+.rvt-sidenav__item:hover{color:var(--rvt-text-accent)}
+.rvt-sidenav__item:focus-visible{color:var(--rvt-text-accent)}
+.rvt-sidenav__item:focus-visible,.rvt-sidenav__back:focus-visible{outline:var(--rvt-focus-ring-width) solid currentColor;outline-offset:var(--rvt-spacing-2);z-index:1}
+
 
 /* ===== Review bar (preview only, not part of the component) ===== */
 .rb{position:sticky;top:0;z-index:10;background:var(--rvt-background-default);border-bottom:1px solid var(--rvt-color-base-light);box-shadow:var(--rvt-shadow-sm)}
@@ -140,7 +196,7 @@ body{overflow-x:clip}
 .rb__count b{color:var(--rvt-color-brand-main)}
 
 /* Review notes under the hero (preview only) */
-.notes{box-sizing:border-box;max-width:calc(1392px + 48px);margin:64px auto 96px;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.notes{margin:64px 0 96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
 .note{border:1px solid var(--rvt-color-base-light);padding:20px 24px;background:var(--rvt-color-brand-ultra-light)}
 .note h2{margin:0 0 12px;font:700 18px/24px var(--rvt-font-family-sans);color:var(--rvt-text-strong)}
 .note p,.note li{font:16px/24px var(--rvt-font-family-sans);margin:0 0 8px}
@@ -148,6 +204,8 @@ body{overflow-x:clip}
 .meter{display:flex;align-items:center;gap:8px;font:600 16px/24px var(--rvt-font-family-sans)}
 .dot{width:12px;height:12px;border-radius:50%;flex:none}
 .ok{background:var(--rvt-color-status-success-main)}.warn{background:var(--rvt-color-status-warning-main)}.bad{background:var(--rvt-color-status-danger-main)}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 code{font:14px/20px var(--rvt-font-family-mono);background:#fff;padding:1px 4px}
 </style>
 </head>
@@ -162,6 +220,9 @@ code{font:14px/20px var(--rvt-font-family-mono);background:#fff;padding:1px 4px}
     <div class="rb__grp"><span class="rb__lbl" id="l-ex">Examples</span>
       <div class="rb__seg" role="group" aria-labelledby="l-ex" data-k="ex">
         <button type="button" data-v="short">Short</button><button type="button" data-v="limit">40 chars</button><button type="button" data-v="long">Too long</button></div></div>
+    <div class="rb__grp"><span class="rb__lbl" id="l-co">Page</span>
+      <div class="rb__seg" role="group" aria-labelledby="l-co" data-k="cols">
+        <button type="button" data-v="1">1 column</button><button type="button" data-v="2">2 columns (side menu)</button></div></div>
     <div class="rb__grp"><span class="rb__lbl" id="l-ph">Photo</span>
       <div class="rb__seg" role="group" aria-labelledby="l-ph" data-k="bleed">
         <button type="button" data-v="0">Contained (today)</button><button type="button" data-v="1">Full bleed</button></div></div>
@@ -177,8 +238,26 @@ code{font:14px/20px var(--rvt-font-family-mono);background:#fff;padding:1px 4px}
   </div>
 </div>
 
+<div class="shell">
+<div class="rail">
+  <nav class="rvt-sidenav" aria-label="Admissions pages">
+    <button type="button" class="rvt-sidenav__back"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M0.3232 6L5.34961 11.585L6.65039 10.415L3.46484 6.875H11.375V5.125H3.46484L6.65039 1.58496L5.34961 0.415039L0.3232 6Z"/></svg><span><span class="sr-only">Back to </span>IU Bloomington</span></button>
+    <div class="rvt-sidenav__menu">
+      <h2 class="rvt-sidenav__title">Admissions</h2>
+      <ul class="rvt-sidenav__list">
+        <li><a class="rvt-sidenav__item" href="#"><span class="rvt-sidenav__label">Apply</span></a></li>
+        <li><button type="button" class="rvt-sidenav__item"><span class="rvt-sidenav__label">Freshman admissions</span><svg class="rvt-sidenav__chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m9.097 6-4.671 5.52-1.528-1.29L6.477 6 2.898 1.77 4.426.48z"/></svg></button></li>
+        <li><a class="rvt-sidenav__item" href="#"><span class="rvt-sidenav__label">Transfer students</span></a></li>
+        <li><a class="rvt-sidenav__item" href="#"><span class="rvt-sidenav__label">International students</span></a></li>
+        <li><a class="rvt-sidenav__item" href="#"><span class="rvt-sidenav__label">Visit campus</span></a></li>
+        <li><a class="rvt-sidenav__item" href="#"><span class="rvt-sidenav__label">Tuition and costs</span></a></li>
+        <li><a class="rvt-sidenav__item" href="#"><span class="rvt-sidenav__label">Contact admissions</span></a></li>
+      </ul>
+    </div>
+  </nav>
+</div>
 <main>
-  <div class="page"><div class="rvt-hero-statement-wrap" id="hero"></div></div>
+  <div class="page"><div class="rvt-hero-statement-wrap" id="hero"></div>
 
   <div class="notes">
     <section class="note" aria-labelledby="n1">
@@ -196,12 +275,14 @@ code{font:14px/20px var(--rvt-font-family-mono);background:#fff;padding:1px 4px}
       <h2 id="n3">How the developer builds it</h2>
       <ul>
         <li><b>Headline rule:</b> the component's template counts the headline's characters and adds <code>rvt-hero-statement--title-lg</code> when it's 40 or fewer. Editors do nothing.</li>
-        <li><b>Full bleed:</b> one CSS rule lets the photo row reach the screen edges, up to 2560px wide and 720px tall.</li>
+        <li><b>Full bleed:</b> one CSS rule lets the photo row reach the screen edges, up to 2560px wide and 720px tall. With a side menu it runs from the menu's edge to the right edge of the screen.</li>
         <li><b>Sharp photos:</b> <code>srcset</code> with 800, 1600, 2400 and 3200px versions, in WebP or AVIF.</li>
       </ul>
     </section>
   </div>
+  </div>
 </main>
+</div>
 
 <script>
 (() => {
@@ -224,7 +305,8 @@ code{font:14px/20px var(--rvt-font-family-mono);background:#fff;padding:1px 4px}
     bleed: q.get('bleed') ?? '1',
     layout: ['single','double','triple'].includes(q.get('layout')) ? q.get('layout') : 'single',
     rule: q.get('rule') ?? '1',
-    card: q.get('card') ?? '1'
+    card: q.get('card') ?? '1',
+    cols: q.get('cols') === '2' ? '2' : '1'
   };
   const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const hero = document.getElementById('hero');
@@ -232,7 +314,10 @@ code{font:14px/20px var(--rvt-font-family-mono);background:#fff;padding:1px 4px}
   // The component's own logic: count characters, pick the headline size class.
   const titleClass = t => (S.rule === '1' && [...t.trim()].length <= LIMIT) ? ' rvt-hero-statement--title-lg' : '';
 
+  const setVw = () => document.documentElement.style.setProperty('--vw', document.documentElement.clientWidth + 'px');
   function render(){
+    document.body.classList.toggle('two', S.cols === '2');
+    setVw();
     const t = S.title;
     const cls = `rvt-hero-statement rvt-hero-statement--${S.layout}${titleClass(t)}${S.bleed === '1' ? ' rvt-hero-statement--bleed' : ''}`;
     hero.innerHTML = `<div class="${cls}">
@@ -272,7 +357,7 @@ code{font:14px/20px var(--rvt-font-family-mono);background:#fff;padding:1px 4px}
     if (inp.value !== S.title) inp.value = S.title;
     const big = S.rule === '1' && n <= LIMIT;
     document.getElementById('count').innerHTML = `${n} characters → <b>${big ? '80px headline' : '68px headline'}</b>` + (S.rule === '1' ? (big ? ` (${LIMIT - n} to spare)` : ` (over ${LIMIT}, so it steps down)`) : ' (rule off)');
-    const p = new URLSearchParams({title:S.title, bleed:S.bleed, layout:S.layout, rule:S.rule, card:S.card});
+    const p = new URLSearchParams({title:S.title, bleed:S.bleed, layout:S.layout, rule:S.rule, card:S.card, cols:S.cols});
     history.replaceState(null, '', '?' + p);
   }
 
@@ -281,7 +366,8 @@ code{font:14px/20px var(--rvt-font-family-mono);background:#fff;padding:1px 4px}
     const img = hero.querySelector('.rvt-hero-statement__photo img');
     if (!title || !img) return;
     const fs = getComputedStyle(title).fontSize;
-    document.getElementById('nowSize').textContent = `Screen ${innerWidth}px wide. Headline showing at ${parseFloat(fs)}px. Each photo shows ${Math.round(img.clientWidth)}px wide.`;
+    const rail = S.cols === '2' && innerWidth >= 1024;
+    document.getElementById('nowSize').textContent = `Screen ${innerWidth}px wide, ${rail ? '2 columns with the side menu' : S.cols === '2' ? '2 columns, but one column under 1024px (no side menu)' : '1 column'}. Headline showing at ${parseFloat(fs)}px. Each photo shows ${Math.round(img.clientWidth)}px wide.`;
     const dpr = window.devicePixelRatio || 1, need = Math.round(img.clientWidth * dpr), have = img.naturalWidth || 0;
     if (!have) return;
     const r = have / need;
@@ -302,7 +388,7 @@ code{font:14px/20px var(--rvt-font-family-mono);background:#fff;padding:1px 4px}
     h.classList.toggle('rvt-hero-statement--title-lg', !!titleClass(S.title));
     sync(); report();
   });
-  addEventListener('resize', report);
+  addEventListener('resize', () => { setVw(); report(); });
   render();
 })();
 </script>
