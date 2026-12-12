@@ -547,7 +547,8 @@ html{scroll-padding-top:var(--header-h)}
 /* ---------- Lockup preview (2026-12-12): one Unit lockup for every name length, plus Campus ----------
    Unit: INDIANA UNIVERSITY (component/lockup/campus-title-2line, 12/12) over the unit name.
    Name: bold, width 90%, fluid 14px (320px window) to 16px (1280px), whole pixels; line height 16 to 18. Wraps at 26 characters, balanced lines.
-   Long names (over 52 characters): INDIANA UNIVERSITY drops, the name is 14/16 and wraps at 30 characters, the trident lines up with the top of the text.
+   Long names (over 52 characters): INDIANA UNIVERSITY drops and the name wraps at 50 characters (same type sizes) (2 lines on desktop and tablet).
+   Under 375px every name scales down to 12/14 at 320, so Search and Menu stay in the same spot.
    Campus: INDIANA UNIVERSITY (16/16) over the campus name (14/14), unchanged. */
 .rvt-lockup__text{display:flex;flex-direction:column;gap:2px;min-width:0}
 .rvt-lockup__iu{font-family:inherit;font-size:12px;line-height:12px;font-weight:600;font-stretch:40%;font-variation-settings:"opsz" 14;letter-spacing:.25px;text-transform:uppercase;white-space:nowrap}
@@ -555,8 +556,13 @@ html{scroll-padding-top:var(--header-h)}
   font-size:round(nearest, clamp(14px, calc(13.333px + 0.2083vw), 16px), 1px);
   line-height:round(nearest, clamp(16px, calc(15.333px + 0.2083vw), 18px), 1px);
   max-width:26ch;text-wrap:balance;overflow-wrap:break-word}
-.rvt-lockup--long{align-items:flex-start}
-.rvt-lockup--long .rvt-lockup__name{font-size:14px;line-height:16px;max-width:30ch}
+.rvt-lockup--long .rvt-lockup__name{max-width:50ch} /* same type as every name; 2 lines wherever there is room (desktop and tablet) */
+/* Smallest phones (320–374px): Search and Menu never move, so the name scales from 14px (375) down to 12px (320), line height 16 to 14. */
+@media (max-width:374.98px){
+  .rvt-lockup__name{
+    font-size:round(nearest, clamp(12px, calc(0.364px + 3.636vw), 14px), 1px);
+    line-height:round(nearest, clamp(14px, calc(2.364px + 3.636vw), 16px), 1px)}
+}
 .rvt-lockup--campus .rvt-lockup__iu{font-size:16px;line-height:16px;font-variation-settings:"opsz" 16}
 .rvt-lockup__campus{font-family:inherit;font-size:14px;line-height:14px;font-weight:350;font-stretch:40%;font-variation-settings:"opsz" 20;text-transform:uppercase;white-space:nowrap}
 body.is-frame .site-header__bar>.rvt-lockup{min-width:0}
@@ -2932,14 +2938,6 @@ body.is-frame .site-header__tools{display:contents}
   body.is-frame .site-header__ctas{grid-column:1 / -1;grid-row:2;justify-content:flex-end;gap:var(--rvt-spacing-8)}
 }
 @media (max-width:1023.98px){body.is-frame{--header-h:114px}body.is-frame .site-nav{display:none}}
-/* Smallest phones (under 375px): the lockup gets the whole top row; Search and Menu join the Visit and Apply row, Menu still on the far right. */
-@media (max-width:374.98px){
-  body.is-frame .site-header__bar>.rvt-lockup{grid-column:1 / -1;grid-row:1}
-  body.is-frame .site-header__ctas{grid-column:1;grid-row:2}
-  body.is-frame .site-header__search{grid-column:2;grid-row:2}
-  body.is-frame .site-header__menu,body.is-frame:not(.has-rail) .site-header__menu[hidden]{grid-column:3;grid-row:2}
-  body.is-frame .site-header__bar{row-gap:var(--rvt-spacing-12)}
-}
 
 /* ---------- Mobile menu (below 1024px): full-screen drawer, as in the v1.4 Bloomington prototype A6 (2026-12-02) ----------
    Replaces the old drop-down side menu. The header loses its links row (they live in the menu) and shows the Menu button on every page.
