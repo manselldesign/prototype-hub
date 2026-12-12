@@ -545,14 +545,16 @@ html{scroll-padding-top:var(--header-h)}
 .rvt-lockup__title{font:var(--rvt-font-component-lockup-campus-title);font-stretch:40%;font-variation-settings:"opsz" 16;
   letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase;white-space:nowrap}
 /* ---------- Lockup preview (2026-12-12): one Unit lockup for every name length, plus Campus ----------
-   Unit: INDIANA UNIVERSITY (component/lockup/campus-title-2line, 12/12) over the unit name.
+   Unit: INDIANA UNIVERSITY (11/11, weight 600, width 40%, caps) over the unit name.
+   Alignment: the text centers on the 44px tab; once it is taller than the tab it sits flush with the tab's top (mark align-self:start, text align-self:center),
+   and the text box is trimmed to the cap height at the top and the baseline at the bottom so flush means flush and centered is optically centered.
    Name: bold, width 90%, fluid 14px (375px window) to 15px (1280px), whole pixels; line height 16 to 17. Wraps at 26 characters, balanced lines.
    Text is top-aligned with the tab; extra lines grow downward. spacing/24 (minimum; spacing/16 under 375px) between the lockup text and the header buttons, so names wrap before they crowd Search.
    Long names (over 52 characters): INDIANA UNIVERSITY drops and the name wraps at 50 characters (same type sizes) (2 lines on desktop and tablet).
    Under 375px every name scales down to 12/14 at 320, so Search and Menu stay in the same spot.
    Campus: INDIANA UNIVERSITY (16/16) over the campus name (14/14), unchanged. */
 .rvt-lockup__text{display:flex;flex-direction:column;gap:2px;min-width:0}
-.rvt-lockup__iu{font-family:inherit;font-size:12px;line-height:12px;font-weight:600;font-stretch:40%;font-variation-settings:"opsz" 14;letter-spacing:.25px;text-transform:uppercase;white-space:nowrap}
+.rvt-lockup__iu{font-family:inherit;font-size:11px;line-height:11px;font-weight:600;font-stretch:40%;font-variation-settings:"opsz" 14;letter-spacing:.25px;text-transform:uppercase;white-space:nowrap}
 .rvt-lockup__name{font-family:inherit;font-weight:700;font-stretch:90%;font-variation-settings:"opsz" 14;letter-spacing:0;
   font-size:round(nearest, clamp(14px, calc(13.586px + 0.1105vw), 15px), 1px);
   line-height:round(nearest, clamp(16px, calc(15.586px + 0.1105vw), 17px), 1px);
@@ -568,6 +570,10 @@ html{scroll-padding-top:var(--header-h)}
 .rvt-lockup__campus{font-family:inherit;font-size:14px;line-height:14px;font-weight:350;font-stretch:40%;font-variation-settings:"opsz" 20;text-transform:uppercase;white-space:nowrap}
 body.is-frame .site-header__bar>.rvt-lockup{min-width:0}
 .rvt-lockup:not(.rvt-lockup--campus){align-items:flex-start}
+.rvt-lockup:not(.rvt-lockup--campus) .rvt-lockup__text{align-self:center}
+.rvt-lockup:not(.rvt-lockup--campus) .rvt-lockup__text>:first-child{text-box:trim-start cap alphabetic}
+.rvt-lockup:not(.rvt-lockup--campus) .rvt-lockup__text>:last-child{text-box:trim-end cap alphabetic}
+.rvt-lockup:not(.rvt-lockup--campus) .rvt-lockup__text>:only-child{text-box:trim-both cap alphabetic}
 body.is-frame .site-header__bar>.rvt-lockup{padding-right:var(--rvt-spacing-24)}
 @media (max-width:374.98px){body.is-frame .site-header__bar>.rvt-lockup{padding-right:var(--rvt-spacing-16)}} /* smallest phones: 16 */
 .site-header :focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
