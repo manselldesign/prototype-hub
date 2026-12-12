@@ -71,7 +71,7 @@
   }
   function mark(id, val) { document.querySelectorAll('#' + id + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v == val))); }
   function load() {
-    f.src = `index.html?frame=${state.layout}&sidenav=${state.sidenav}&lockup=${state.lockup}`;
+    f.src = `index.html?frame=${state.layout}&sidenav=${state.sidenav}&lockup=${state.lockup}&v=${Date.now()}`;
     mark('lockup', state.lockup); mark('sidenav', state.sidenav);
     document.getElementById('layout').value = state.layout;
     const u = new URL(location); ['lockup','layout','sidenav'].forEach(k => u.searchParams.set(k, state[k])); u.searchParams.set('w', state.w); history.replaceState(null, '', u);
