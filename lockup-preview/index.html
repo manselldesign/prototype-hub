@@ -546,15 +546,16 @@ html{scroll-padding-top:var(--header-h)}
   letter-spacing:var(--rvt-font-tracking-none);text-transform:uppercase;white-space:nowrap}
 /* ---------- Lockup preview (2026-12-12): one Unit lockup for every name length, plus Campus ----------
    Unit: INDIANA UNIVERSITY (component/lockup/campus-title-2line, 12/12) over the unit name.
-   Name: bold, width 90%, fluid 14px (320px window) to 16px (1280px), whole pixels; line height 16 to 18. Wraps at 26 characters, balanced lines.
+   Name: bold, width 90%, fluid 14px (375px window) to 15px (1280px), whole pixels; line height 16 to 17. Wraps at 26 characters, balanced lines.
+   Text is top-aligned with the tab; extra lines grow downward. spacing/24 (minimum; spacing/16 under 375px) between the lockup text and the header buttons, so names wrap before they crowd Search.
    Long names (over 52 characters): INDIANA UNIVERSITY drops and the name wraps at 50 characters (same type sizes) (2 lines on desktop and tablet).
    Under 375px every name scales down to 12/14 at 320, so Search and Menu stay in the same spot.
    Campus: INDIANA UNIVERSITY (16/16) over the campus name (14/14), unchanged. */
 .rvt-lockup__text{display:flex;flex-direction:column;gap:2px;min-width:0}
 .rvt-lockup__iu{font-family:inherit;font-size:12px;line-height:12px;font-weight:600;font-stretch:40%;font-variation-settings:"opsz" 14;letter-spacing:.25px;text-transform:uppercase;white-space:nowrap}
 .rvt-lockup__name{font-family:inherit;font-weight:700;font-stretch:90%;font-variation-settings:"opsz" 14;letter-spacing:0;
-  font-size:round(nearest, clamp(14px, calc(13.333px + 0.2083vw), 16px), 1px);
-  line-height:round(nearest, clamp(16px, calc(15.333px + 0.2083vw), 18px), 1px);
+  font-size:round(nearest, clamp(14px, calc(13.586px + 0.1105vw), 15px), 1px);
+  line-height:round(nearest, clamp(16px, calc(15.586px + 0.1105vw), 17px), 1px);
   max-width:26ch;text-wrap:balance;overflow-wrap:break-word}
 .rvt-lockup--long .rvt-lockup__name{max-width:50ch} /* same type as every name; 2 lines wherever there is room (desktop and tablet) */
 /* Smallest phones (320–374px): Search and Menu never move, so the name scales from 14px (375) down to 12px (320), line height 16 to 14. */
@@ -566,6 +567,9 @@ html{scroll-padding-top:var(--header-h)}
 .rvt-lockup--campus .rvt-lockup__iu{font-size:16px;line-height:16px;font-variation-settings:"opsz" 16}
 .rvt-lockup__campus{font-family:inherit;font-size:14px;line-height:14px;font-weight:350;font-stretch:40%;font-variation-settings:"opsz" 20;text-transform:uppercase;white-space:nowrap}
 body.is-frame .site-header__bar>.rvt-lockup{min-width:0}
+.rvt-lockup:not(.rvt-lockup--campus){align-items:flex-start}
+body.is-frame .site-header__bar>.rvt-lockup{padding-right:var(--rvt-spacing-24)}
+@media (max-width:374.98px){body.is-frame .site-header__bar>.rvt-lockup{padding-right:var(--rvt-spacing-16)}} /* smallest phones: 16 */
 .site-header :focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-border-accent-strong);outline-offset:var(--rvt-focus-ring-offset)}
 .site-header__menu{display:flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;padding:0;margin:0;cursor:pointer;
   border:var(--rvt-border-width-thin) solid var(--rvt-component-button-form-border);border-radius:0;background:transparent;color:var(--rvt-component-button-form-text);
@@ -2938,6 +2942,8 @@ body.is-frame .site-header__tools{display:contents}
   body.is-frame .site-header__ctas{grid-column:1 / -1;grid-row:2;justify-content:flex-end;gap:var(--rvt-spacing-8)}
 }
 @media (max-width:1023.98px){body.is-frame{--header-h:114px}body.is-frame .site-nav{display:none}}
+/* Lockup preview: Search and Menu stay lined up with the 44px tab (6px down) however tall the lockup text grows. */
+@media (max-width:1023.98px){body.is-frame .site-header__search,body.is-frame .site-header__menu{align-self:start;margin-top:6px}}
 
 /* ---------- Mobile menu (below 1024px): full-screen drawer, as in the v1.4 Bloomington prototype A6 (2026-12-02) ----------
    Replaces the old drop-down side menu. The header loses its links row (they live in the menu) and shows the Menu button on every page.
