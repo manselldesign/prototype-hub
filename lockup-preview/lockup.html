@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lockup preview in a layout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Roboto+Mono:wght@350;500&display=swap">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#F7F2EA;color:#191919;font-family:"Roboto Flex",system-ui,sans-serif;font-stretch:110%}
+  .top{position:sticky;top:0;z-index:5;background:#F7F2EA;border-bottom:1px solid #EBD8BC;padding:16px 24px}
+  h1{margin:0 0 4px;font-size:20px;line-height:28px;font-weight:700}
+  .rule{margin:0 0 12px;font-size:14px;line-height:20px;color:#595959;max-width:110ch}
+  .controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+  .group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .group>span{font:500 13px/20px "Roboto Mono",monospace;letter-spacing:.5px}
+  .seg button{font:500 13px/20px "Roboto Mono",monospace;border:1px solid #191919;background:#fff;padding:4px 10px;cursor:pointer;margin-right:-1px}
+  .seg button[aria-pressed=true]{background:#191919;color:#fff}
+  select{font:500 13px/20px "Roboto Mono",monospace;height:30px;border:1px solid #191919;background:#fff;padding:0 8px}
+  input[type=range]{width:min(420px,60vw);accent-color:#990000}
+  .readout{font:500 13px/20px "Roboto Mono",monospace;background:#fff;border:1px solid #EBD8BC;padding:4px 10px;min-width:72px;text-align:center}
+  .stage{padding:24px}
+  .frame-box{position:relative;overflow:hidden;border:1px solid #b9a98f;background:#fff;margin-inline:auto}
+  .frame-box iframe{display:block;border:0;transform-origin:0 0;background:#fff}
+  .scale-note{font:350 12px/16px "Roboto Mono",monospace;color:#595959;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Lockup in a layout</h1>
+  <p class="rule">The live layout page, header and all. The name scales from 16px (desktop) to 14px (320px) and wraps at about 26 characters with balanced lines. Names over 52 characters drop INDIANA UNIVERSITY and use 14px, wrapping at 30 characters. Under 375px, Search and Menu move down to the Visit/Apply row so the lockup gets the whole top row. Campus stays as it is today.</p>
+  <div class="controls">
+    <div class="group"><span>Lockup</span>
+      <div class="seg" id="lockup">
+        <button type="button" data-v="campus">Campus</button><button type="button" data-v="short">Short</button><button type="button" data-v="medium">Medium</button><button type="button" data-v="long" aria-pressed="true">Longest</button>
+      </div>
+    </div>
+    <div class="group"><span>Layout</span>
+      <select id="layout">
+        <option value="layout-details-page">Details Page</option>
+        <option value="layout-index-page">Index Page</option>
+        <option value="layout-card-grid-page">Card Grid Page</option>
+        <option value="layout-timeline-page">Timeline Page</option>
+        <option value="layout-profile-details-page">Profile Details Page</option>
+      </select>
+    </div>
+    <div class="group"><span>Side menu</span>
+      <div class="seg" id="sidenav"><button type="button" data-v="1" aria-pressed="true">On</button><button type="button" data-v="0">Off</button></div>
+    </div>
+    <div class="group"><span>Width</span>
+      <input id="w" type="range" min="320" max="1440" step="1" value="1440" aria-label="Page width">
+      <span class="readout" id="wv">1440px</span>
+      <div class="seg" id="presets"><button type="button" data-v="320">320</button><button type="button" data-v="375">375</button><button type="button" data-v="768">768</button><button type="button" data-v="1024">1024</button><button type="button" data-v="1440" aria-pressed="true">1440</button></div>
+    </div>
+  </div>
+</div>
+<div class="stage">
+  <div class="frame-box" id="box"><iframe id="f" title="Layout example"></iframe></div>
+  <div class="scale-note" id="note"></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const state = {lockup: q.get('lockup') || 'long', layout: q.get('layout') || 'layout-details-page', sidenav: q.get('sidenav') || '1', w: +(q.get('w') || 1440)};
+  const f = document.getElementById('f'), box = document.getElementById('box'), r = document.getElementById('w'), wv = document.getElementById('wv'), note = document.getElementById('note');
+  const H = 860;
+  function seg(id, key, after) {
+    const el = document.getElementById(id);
+    el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { state[key] = id === 'presets' ? +b.dataset.v : b.dataset.v; after(); }));
+  }
+  function mark(id, val) { document.querySelectorAll('#' + id + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v == val))); }
+  function load() {
+    f.src = `index.html?frame=${state.layout}&sidenav=${state.sidenav}&lockup=${state.lockup}`;
+    mark('lockup', state.lockup); mark('sidenav', state.sidenav);
+    document.getElementById('layout').value = state.layout;
+    const u = new URL(location); ['lockup','layout','sidenav'].forEach(k => u.searchParams.set(k, state[k])); u.searchParams.set('w', state.w); history.replaceState(null, '', u);
+  }
+  function size() {
+    const w = Math.max(320, Math.min(1440, Math.round(state.w)));
+    state.w = w; r.value = w; wv.textContent = w + 'px'; mark('presets', w);
+    const avail = document.querySelector('.stage').clientWidth - 48;
+    const s = Math.min(1, avail / w);
+    f.style.width = w + 'px'; f.style.height = H + 'px'; f.style.transform = s < 1 ? `scale(${s})` : 'none';
+    box.style.width = Math.round(w * s) + 2 + 'px'; box.style.height = Math.round(H * s) + 2 + 'px';
+    note.textContent = s < 1 ? `Shown at ${Math.round(s * 100)}% so the whole ${w}px page fits your window` : '';
+    const u = new URL(location); u.searchParams.set('w', w); history.replaceState(null, '', u);
+  }
+  seg('lockup', 'lockup', load); seg('sidenav', 'sidenav', load); seg('presets', 'w', size);
+  document.getElementById('layout').addEventListener('change', e => { state.layout = e.target.value; load(); });
+  r.addEventListener('input', () => { state.w = +r.value; size(); });
+  addEventListener('resize', size);
+  load(); size();
+</script>
+</body>
+</html>
