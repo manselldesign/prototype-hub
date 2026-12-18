@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero headline line height: 48/48 or 48/52</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&display=swap">
+<link rel="stylesheet" href="https://manselldesign.github.io/rivet-component-guide/generated/rivet-tokens.css">
+<style>
+body{margin:0;background:var(--rvt-color-base-white,#fff);color:var(--rvt-text-default);font:var(--rvt-font-body-base-regular);font-family:var(--rvt-font-family-sans)}
+.wrap{max-width:1280px;margin:0 auto;padding:48px 32px 96px}
+.intro h1{font-size:28px;line-height:36px;margin:0 0 8px}
+.intro p{margin:0 0 8px;max-width:760px}
+.toggle{margin:16px 0 40px;display:flex;gap:16px;align-items:center;font-size:16px}
+.toggle input{width:20px;height:20px}
+.option{border-top:1px solid #d8d8d8;padding:32px 0 48px}
+.label{font-family:monospace;font-size:14px;letter-spacing:2px;text-transform:uppercase;margin:0 0 4px;color:#555}
+.label strong{color:#111}
+.note{font-size:16px;margin:0 0 24px;color:#444}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.title{margin:0;color:var(--rvt-text-brand);font-family:var(--rvt-font-family-sans-display);font-weight:825;font-size:48px;
+  font-stretch:var(--rvt-font-width-normal);font-variation-settings:var(--rvt-font-axes-display-caps);letter-spacing:0;text-transform:uppercase;text-wrap:balance}
+.a .title{line-height:48px}
+.b .title{line-height:52px}
+.body{max-width:640px;margin:0;padding-top:24px;font-size:18px;line-height:28px}
+.lines .title{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--lh) - 1px),rgba(0,120,255,.35) calc(var(--lh) - 1px),rgba(0,120,255,.35) var(--lh))}
+.a{--lh:48px}.b{--lh:52px}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="intro">
+    <h1>Hero headline: 48/48 or 48/52?</h1>
+    <p>The Hero – Split headline (<code>display/lg/caps</code>) at full size, 48px. The dochub uses 48/48. The Figma text style is 48/52. Only the space between lines changes; one-line headlines look the same either way.</p>
+    <p>Mobile is 29/32 in both, so only desktop is shown.</p>
+  </div>
+  <label class="toggle"><input type="checkbox" id="lines"> Show line boxes</label>
+
+  <section class="option a">
+    <p class="label"><strong>A · 48/48</strong> · dochub today</p>
+    <p class="note">Line height equals the size. Tighter, more of a block. Same rule as Hero – Statement (68/68, 80/80).</p>
+    <div class="cols">
+      <div><h2 class="title">Find your place at IU Bloomington</h2><p class="body">More than 550 programs, 80 languages and a campus built for discovery.</p></div>
+      <div><h2 class="title">Research that changes lives in Indiana and beyond</h2><p class="body">Our faculty and students work on problems that matter.</p></div>
+      <div><h2 class="title">Arts, athletics and more</h2><p class="body">Something happens on campus every night of the week.</p></div>
+    </div>
+  </section>
+
+  <section class="option b">
+    <p class="label"><strong>B · 48/52</strong> · Figma text style</p>
+    <p class="note">4px more between lines (about 1.08 times the size). A little more open, easier to read across three lines.</p>
+    <div class="cols">
+      <div><h2 class="title">Find your place at IU Bloomington</h2><p class="body">More than 550 programs, 80 languages and a campus built for discovery.</p></div>
+      <div><h2 class="title">Research that changes lives in Indiana and beyond</h2><p class="body">Our faculty and students work on problems that matter.</p></div>
+      <div><h2 class="title">Arts, athletics and more</h2><p class="body">Something happens on campus every night of the week.</p></div>
+    </div>
+  </section>
+</div>
+<script>
+document.getElementById('lines').addEventListener('change',e=>document.body.classList.toggle('lines',e.target.checked));
+</script>
+</body>
+</html>
