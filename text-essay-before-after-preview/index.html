@@ -7050,7 +7050,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
       </div>
     </div>`;
   /* Index Page layout: Centered, with sticker, eyebrow, title, paragraphs and two buttons (an optional subheading; the list is left out). */
-  const lpTextEssay = t => textEssayEl('centered', {...t, body: [...(t.subheading ? [{h: t.subheading}] : []), ...t.body.map(p => ({p}))]});
+  const lpTextEssay = t => textEssayEl('two-col', TEXT_ESSAY['two-col']); /* PREVIEW: Index page shown with the two-column text essay */
   /* Text Essay page example content: Office of Admissions (Centered) and student services (Two columns), every optional part on.
      Written as statements with heart, not notices: no deadlines or stats (2026-12-08). */
   const TEXT_ESSAY = {
