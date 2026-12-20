@@ -1194,7 +1194,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
    The 1px border/{status} is drawn inside the box (inset box-shadow), so it adds nothing to the width or height: 212px / 268px tall (Inline 32px), like the design.
    Title row: 28px status badge (16px glyph) + heading/md/strong text/{status}, spacing/8 apart; the title sits 2px down so its line centers on the badge.
    Description, list and actions indent 36px (28px badge + spacing/8), flush with the title text on Desktop and Mobile.
-   Inline: spacing/4 x spacing/8 padding (spacing/4 all sides on mobile), 24px badge with a 12px glyph in a 24 x 24 slot, spacing/8 to the text, body/xs/regular 2px down to center on the badge.
+   Inline: spacing/4 x spacing/8 padding (spacing/4 all sides on mobile), 24px badge with a 12px glyph in a 24 x 24 slot, spacing/4 to the text (Dec 20 2026, was spacing/8), body/xs/regular 2px down to center on the badge.
    Close button on Info and Success only: 16px (12px Inline), 16px (4px Inline) from the top and right outer edges. */
 .rvt-alert-stack{display:flex;flex-direction:column;gap:var(--rvt-spacing-24)}
 .rvt-alert{--alert-bg:var(--rvt-background-info-subtle);--alert-border:var(--rvt-border-info);--alert-badge:var(--rvt-background-info-strong);--alert-badge-border:transparent;--alert-glyph:var(--rvt-color-base-ultra-light);--alert-title:var(--rvt-text-info);
@@ -1245,7 +1245,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-alert__close svg{display:block;width:100%;height:100%;fill:currentColor}
 .rvt-alert__close:hover{color:var(--rvt-component-button-form-text-hover)}
 /* Inline */
-.rvt-alert--inline{flex-direction:row;align-items:flex-start;gap:var(--rvt-spacing-8);padding:var(--rvt-spacing-4)}
+.rvt-alert--inline{flex-direction:row;align-items:flex-start;gap:var(--rvt-spacing-4);padding:var(--rvt-spacing-4)}
 .rvt-alert__slot{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px}
 .rvt-alert--inline .rvt-alert__badge{width:24px;height:24px}
 .rvt-alert--inline .rvt-alert__badge svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm)}
