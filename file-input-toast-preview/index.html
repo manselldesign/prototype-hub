@@ -2694,13 +2694,13 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-file-input__row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-16);min-width:0;max-width:100%}
 .rvt-file-input__files{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-8);margin:0;padding:0;list-style:none;min-width:0}
 .rvt-file-input__files li{display:flex;margin:0}
-/* Status message (toast): the inline Success alert with its close button, under the files row, spacing/8 above (the field's gap). It fills the field's width.
+/* Status message (toast): the inline Success alert with its close button, under the files row, spacing/8 above (the field's gap). It hugs its text (the message wraps at the alert's usual max width).
    Shows when a file is added or removed, then fades out (motion/duration/base) after 5 seconds; the timer pauses while it's hovered or focused, and × closes it sooner.
    It never takes focus. The hidden role="status" line says the same words to screen readers. Reduced motion: it hides without the fade. */
-.rvt-file-input__toast{align-self:stretch;transition:opacity var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
+.rvt-file-input__toast{align-self:flex-start;max-width:100%;transition:opacity var(--rvt-motion-duration-base) var(--rvt-motion-easing-standard)}
 .rvt-file-input__toast[hidden]{display:none}
 .rvt-file-input__toast.is-leaving{opacity:0}
-.rvt-file-input__toast .rvt-alert__message{flex:1 1 auto;max-width:none;padding-right:calc(var(--rvt-spacing-12) + var(--rvt-spacing-8))}
+.rvt-file-input__toast .rvt-alert__message{padding-right:calc(var(--rvt-spacing-12) + var(--rvt-spacing-8))}
 @media (prefers-reduced-motion:reduce){.rvt-file-input__toast{transition:none}}
 @media (max-width:767px){
   .rvt-file-input__row{flex-direction:column;align-items:flex-start}

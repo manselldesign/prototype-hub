@@ -76,7 +76,7 @@ Shared rules: Button is `rvt-button` (Type Form, Style Strong, Size Medium: `com
 | File chips | In a row that wraps, `spacing/8` gap (8px) | Same |
 | File chip | `rvt-button` Form, Normal, Extra-small (`component/button/height-xs`, 24px tall): `spacing/8` left and right (8px), `spacing/4` icon to name (4px), leading 12px `rvt-close` icon, `action/sm/strong` (14 / 20px, weight 600, width 110% `font/width/semi-expanded`), 1px `component/button/form-border` drawn inside | Same |
 | File chip states | Same as the Normal button: hover, pressed and focus come from `rvt-button`. Each chip is a button named "Remove" plus the file name | Same |
-| Status message | `rvt-alert` Inline, Success, with close (12px `rvt-close`, named "Dismiss message"); fills the field's width, `spacing/8` above (8px). Shows on add or remove and replaces any message already showing | Same |
+| Status message | `rvt-alert` Inline, Success, with close (12px `rvt-close`, named "Dismiss message"); hugs its text (does not fill the field's width), `spacing/8` above (8px). Long messages wrap at the inline alert's max width. Shows on add or remove and replaces any message already showing | Same |
 | Status message timing | Fades out (`opacity`, `motion/duration/base` 200ms, `motion/easing/standard`) 5 seconds after it shows. The timer pauses while hovered or focused and restarts when the pointer and focus leave. × hides it and moves focus to the button. Reduced motion: hides with no fade | Same |
 | Status message for screen readers | The visible message is not a live region. A separate hidden `role="status"` line (`aria-live="polite"`) says the change, so it's read once and still heard after the message fades | Same |
 
