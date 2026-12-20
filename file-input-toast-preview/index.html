@@ -2702,6 +2702,8 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
 .rvt-file-input__toast.is-leaving{opacity:0}
 .rvt-file-input__toast .rvt-alert__message{padding-right:calc(var(--rvt-spacing-12) + var(--rvt-spacing-8))}
 @media (prefers-reduced-motion:reduce){.rvt-file-input__toast{transition:none}}
+/* Mobile: keeps the inline alert's spacing/4 padding (like Checkbox) and still hugs its text. */
+@media (max-width:767px){.rvt-file-input__toast{padding:var(--rvt-spacing-4)}.rvt-file-input__toast .rvt-alert__message{flex:0 1 auto}}
 @media (max-width:767px){
   .rvt-file-input__row{flex-direction:column;align-items:flex-start}
 }
