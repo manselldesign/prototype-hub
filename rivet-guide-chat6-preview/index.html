@@ -971,7 +971,7 @@ html body :where(.lb-link):is(:hover,:focus-visible){color:var(--rvt-text-brand-
 .rvt-dropdown__chevron:focus-visible{outline:var(--rvt-focus-ring-width) solid var(--rvt-focus-ring-color);outline-offset:var(--rvt-focus-ring-offset)}
 .rvt-dropdown__chevron svg{display:block;width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:currentColor}
 .rvt-dropdown__chevron[aria-expanded="true"] .is-down,.rvt-dropdown__chevron[aria-expanded="false"] .is-up{display:none}
-.rvt-dropdown__menu{position:absolute;top:calc(100% + var(--rvt-spacing-8));left:0;z-index:5;box-sizing:border-box;display:flex;flex-direction:column;margin:0;list-style:none;
+.rvt-dropdown__menu{position:absolute;top:calc(100% + var(--rvt-spacing-8));left:0;z-index:20;box-sizing:border-box;display:flex;flex-direction:column;margin:0;list-style:none;
   background:var(--rvt-background-raised);border-radius:0;visibility:hidden;pointer-events:none;opacity:0;transform:translateY(calc(-1 * var(--rvt-spacing-8)));transition:none;
   will-change:opacity,transform;backface-visibility:hidden}
 .rvt-dropdown.is-open .rvt-dropdown__menu{visibility:visible;pointer-events:auto;opacity:1;transform:translateY(0)}
@@ -3005,7 +3005,7 @@ html:has(dialog.rvt-dialog[open]){overflow:hidden}
    The space above the lockup matches the sides (spacing/16 Mobile, spacing/24 tablet), spacing/12 bottom. At least spacing/24 between the lockup and the
    buttons (spacing/16 under 375px). Default: Visit and Apply move to their own row, right aligned, spacing/8 apart, spacing/12 under the lockup row.
    Logo: tab component/lockup/tab, trident component/lockup/trident, campus line text/default; all follow the theme (2026-12-24). */
-.rvt-header-wrap{container:rvt-header / inline-size;position:relative;z-index:2}
+.rvt-header-wrap{container:rvt-header / inline-size;position:relative;z-index:10} /* z-index from Foundations > Layering (2026-12-27; was 2) */
 .rvt-header{box-sizing:border-box;display:flex;flex-direction:column;background:var(--rvt-background-default);color:var(--rvt-text-strong);
   box-shadow:inset 0 calc(-1 * var(--rvt-border-width-thin)) 0 var(--rvt-border-default);padding:var(--rvt-spacing-16) var(--rvt-spacing-16) var(--rvt-spacing-12)}
 /* Under 1024px the top row is a grid: lockup, Search, Menu; Visit and Apply on a second row. The lockup keeps spacing/16 + the spacing/8 column gap (24px) from Search. */
@@ -3160,7 +3160,7 @@ body.is-frame .site-nav__link[aria-current]{font-weight:var(--rvt-font-weight-60
 /* 2026-12-12: the top padding now matches the side padding: 16 + 44 + 16 = 76 on Mobile, 24 + 44 + 16 = 84 on tablet. */
 @media (max-width:767.98px){:root{--header-h:76px}}
 @media (min-width:768px) and (max-width:1023.98px){:root{--header-h:84px}}
-.site-drawer{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--rvt-background-default);color:var(--rvt-text-strong);visibility:hidden;pointer-events:none}
+.site-drawer{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:var(--rvt-background-default);color:var(--rvt-text-strong);visibility:hidden;pointer-events:none}
 .site-drawer.is-open{visibility:visible;pointer-events:auto}
 @media (min-width:1024px){.site-drawer{display:none}}
 body.drawer-open{overflow:hidden}
@@ -4101,7 +4101,7 @@ body.has-rail .lp.lp--card-grid .lp-narrow{max-width:none}
    Always has the 1px white border/outline-fixed, so it stands out on Crimson and Dark. Focus: the white ring grows to 2px with a 2px base-main ring outside it,
    so the focus shows on Light, Dark and Crimson. Hidden until the reader has scrolled one screen; then it fades and rises 8px into place.
    Reduced motion: no movement and no smooth scroll; it simply appears. */
-.rvt-jump-top{position:fixed;right:var(--rvt-spacing-24);bottom:var(--rvt-spacing-24);z-index:40;box-sizing:border-box;width:48px;height:48px;
+.rvt-jump-top{position:fixed;right:var(--rvt-spacing-24);bottom:var(--rvt-spacing-24);z-index:30;box-sizing:border-box;width:48px;height:48px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:var(--rvt-border-radius-full);
   background:var(--rvt-background-brand-strong);color:var(--rvt-text-on-brand-fixed);text-decoration:none;
   box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed);font:var(--rvt-font-action-sm-strong);letter-spacing:var(--rvt-font-tracking-none);
