@@ -6,10 +6,10 @@
   /* rvt-hero-profile example: one admissions counselor. Layout Default or Contact (adds the details grid).
      On a real page the name is the page's h1; here it is an h3 so the dochub page keeps its own heading order. */
   const HERO_PROFILE = {
-    crumbs: [['About', 'Staff directory'], 'Jordan Morgan'], name: 'Jordan Morgan', credentials: 'M.Ed.', role: 'Senior Admissions Counselor',
-    actions: ['Schedule a meeting', 'Email Jordan'],
-    phone: '(812) 855-0661', email: 'jmorgan@iu.edu', address: '940 E. Seventh St., Bloomington, IN 47405',
-    hours: 'Mon–Fri, 9:00am – 5:00pm', pronouns: 'They/them'
+    crumbs: [['About', 'Staff directory'], 'Ava Carter'], name: 'Ava Carter', credentials: 'M.Ed.', role: 'Senior Admissions Counselor',
+    actions: ['Schedule a meeting', 'Email Ava'],
+    phone: '(812) 855-0661', email: 'acarter@iu.edu', address: '940 E. Seventh St., Bloomington, IN 47405',
+    hours: 'Mon–Fri, 9:00am – 5:00pm', pronouns: 'She/her'
   };
   /* Breadcrumbs in a hero (2026-12-01): rvt-breadcrumbs takes the eyebrow's spot on Hero – Callout and Hero – Profile, spacing/8 below.
      Desktop: one row; a long trail scrolls sideways. Mobile: it wraps. Home is always first and the current page is last (not a link). */

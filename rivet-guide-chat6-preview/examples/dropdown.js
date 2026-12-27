@@ -12,7 +12,7 @@
   };
   const ddIcon = name => `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">${[].concat(DD_ICON[name]).map(d => `<path d="${d}"/>`).join('')}</svg>`;
   const DD_APP = {
-    button: 'My account', name: 'Jordan Morgan', subtitle: 'jmorgan@iu.edu',
+    button: 'My account', name: 'Ava Carter', subtitle: 'acarter@iu.edu',
     groups: [
       {title: 'Classes', items: ['My courses', 'Class schedule']},
       {title: 'Money', items: ['Bursar bill', 'Financial aid']}

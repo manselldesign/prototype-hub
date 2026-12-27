@@ -6,8 +6,8 @@
   /* rvt-card-profile example: one person per Layout. Image reuses the avatar example photo (decorative beside the name, so its alt text is empty);
      No Image shows the IU trident avatar (also decorative); Plain has no avatar. Every optional part is shown. 16px glyphs from rivet-icons (envelope, phone, device, user). */
   const PROFILES = {
-    image: {tag: 'Office of Admissions', name: 'Jordan Morgan', role: 'Senior Admissions Counselor',
-      email: 'jmorgan@iu.edu', phone: '(812) 855-0663', web: 'admissions.indiana.edu/counselors', pronouns: 'They/them',
+    image: {tag: 'Office of Admissions', name: 'Ava Carter', role: 'Senior Admissions Counselor',
+      email: 'acarter@iu.edu', phone: '(812) 855-0663', web: 'admissions.indiana.edu/counselors', pronouns: 'She/her',
       tags: ['Campus visits', 'Transfer students', 'Scholarships', 'Central Indiana']},
     'no-image': {tag: 'Student Financial Aid', name: 'Riley Chen', role: 'Financial Aid Advisor',
       email: 'rchen@iu.edu', phone: '(812) 855-6500', web: 'studentaid.iu.edu', pronouns: 'She/her',

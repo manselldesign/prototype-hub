@@ -14,8 +14,8 @@
       desc: 'Apply by November 1 for early action and the best chance at merit scholarships. Most students finish the application in about an hour.',
       links: ['Start your application', 'See deadlines']},
     avatar: {eyebrow: 'Advising', title: 'Meet your admissions counselor',
-      desc: 'Jordan Morgan works with students from central Indiana. Ask about campus visits, deadlines or what to send with your application.',
-      links: ['Book a meeting', 'Email Jordan']}
+      desc: 'Ava Carter works with students from central Indiana. Ask about campus visits, deadlines or what to send with your application.',
+      links: ['Book a meeting', 'Email Ava']}
   };
   const calloutMedia = layout => {
     if (layout === 'avatar') return `<span class="rvt-avatar rvt-avatar--80"><img src="img/avatar-example.jpg" width="600" height="600" alt=""></span>`;

@@ -22,7 +22,7 @@
       ]
     },
     app: {
-      home: 'Indiana University Office of the Registrar, home', current: 'Registration', name: 'Office of the Registrar', initials: 'JM', person: 'Jordan Morgan',
+      home: 'Indiana University Office of the Registrar, home', current: 'Registration', name: 'Office of the Registrar', initials: 'AC', person: 'Ava Carter',
       nav: [
         {label: 'Registration', items: ['Search classes', 'Add or drop classes', 'Waitlists', 'Registration holds']},
         {label: 'My schedule'},

@@ -6,8 +6,8 @@
   /* rvt-quote example. Impact holds one sentence; Compact can run to two. The photo needs no alt text: the name right under the quote names it. */
   const QUOTE_ICON = '<svg class="rvt-quote__icon" viewBox="0 0 74.67 56" aria-hidden="true" focusable="false"><path d="M10.4 0H29.6L24 25.714H32V56H0V25.714L10.4 0Z"/><path d="M53.067 0H72.267L66.667 25.714H74.667V56H42.667V25.714L53.067 0Z"/></svg>';
   const QUOTES = {
-    impact: {text: 'My research lab showed me what a biology degree can really do.', name: 'Jordan Morgan', title: 'Class of 2026, College of Arts and Sciences'},
-    compact: {text: 'My advisor helped me map every semester, so I could add a term abroad and still graduate on time. That plan made all the difference.', name: 'Jordan Morgan', title: 'Class of 2026, College of Arts and Sciences'}
+    impact: {text: 'My research lab showed me what a biology degree can really do.', name: 'Ava Carter', title: 'Class of 2026, College of Arts and Sciences'},
+    compact: {text: 'My advisor helped me map every semester, so I could add a term abroad and still graduate on time. That plan made all the difference.', name: 'Ava Carter', title: 'Class of 2026, College of Arts and Sciences'}
   };
   const quoteEl = (size, layout) => {
     const q = QUOTES[size] || QUOTES.impact;

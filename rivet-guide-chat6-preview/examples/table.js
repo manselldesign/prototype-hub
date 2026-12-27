@@ -23,7 +23,7 @@
   const TABLE_APP = {
     caption: 'Admissions newsletters',
     rows: [
-      {title: 'Admit News', name: 'Jordan Morgan', email: 'jmorgan@iu.edu', photo: true, count: '2,129', status: {status: 'success', glyph: 'check', label: 'Sending'}},
+      {title: 'Admit News', name: 'Ava Carter', email: 'acarter@iu.edu', photo: true, count: '2,129', status: {status: 'success', glyph: 'check', label: 'Sending'}},
       {title: 'Family News', name: 'Priya Shah', email: 'pshah@iu.edu', initials: 'PS', count: '1,846', status: {status: 'info', glyph: 'info', label: 'Scheduled'}},
       {title: 'Aid Reminders', name: 'Marcus Lee', email: 'marclee@iu.edu', initials: 'ML', count: '3,402', status: {status: 'warning', glyph: 'minus', label: 'Paused'}},
       {title: 'Transfer Tips', name: 'Ana Ruiz', email: 'anaruiz@iu.edu', initials: 'AR', count: '517', status: {status: 'default', glyph: 'star', label: 'Draft'}}

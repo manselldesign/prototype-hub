@@ -31,8 +31,8 @@
       hours: [['Monday', '8:00am – 5:00pm'], ['Tuesday', '8:00am – 5:00pm'], ['Wednesday', '8:00am – 5:00pm'], ['Thursday', '8:00am – 5:00pm'],
         ['Friday', '8:00am – 5:00pm'], ['Saturday', '9:00am – 12:00pm'], ['Sunday', 'Closed']],
       buttons: [{label: 'Schedule a campus visit', external: false}, {label: 'Get directions', external: true}]},
-    avatar: {tag: 'Admissions counselor', title: 'Carter Ava', address: ['940 E. Seventh St., Room 112', 'Bloomington, IN 47405'],
-      email: 'cava@iu.edu', phone: '(812) 855-0662', web: 'admissions.indiana.edu/counselors', pronouns: 'She/her',
+    avatar: {tag: 'Admissions counselor', title: 'Ava Carter', address: ['940 E. Seventh St., Room 112', 'Bloomington, IN 47405'],
+      email: 'acarter@iu.edu', phone: '(812) 855-0662', web: 'admissions.indiana.edu/counselors', pronouns: 'She/her',
       hours: [['Monday', '9:00am – 4:00pm'], ['Tuesday', '9:00am – 4:00pm'], ['Wednesday', '9:00am – 4:00pm'], ['Thursday', '9:00am – 4:00pm'],
         ['Friday', '9:00am – 12:00pm'], ['Saturday', 'Closed'], ['Sunday', 'Closed']],
       buttons: [{label: 'Book a meeting', external: false}, {label: 'Get directions', external: true}]}

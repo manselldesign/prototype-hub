@@ -7,9 +7,9 @@
   const TRIDENT = 'M25 11.5V14H27V28.5H23V9.5H25V7H16V9.5H18V28.5H14V14H16V11.5H7V14H9V30.5L12.5 34H18V37.5H16V41H25V37.5H23V34H28.5L32 30.5V14H34V11.5H25Z';
   const avatarEl = (layout, n) => {
     const cls = `rvt-avatar rvt-avatar--${n}`;
-    if (layout === 'initials') return `<span class="${cls}" role="img" aria-label="Jordan Morgan"><span class="rvt-avatar__initials" aria-hidden="true">JM</span></span>`;
+    if (layout === 'initials') return `<span class="${cls}" role="img" aria-label="Ava Carter"><span class="rvt-avatar__initials" aria-hidden="true">AC</span></span>`;
     if (layout === 'no-image') return `<span class="${cls}" role="img" aria-label="No profile photo"><svg viewBox="7 7 27 34" aria-hidden="true" focusable="false"><path d="${TRIDENT}"/></svg></span>`;
-    return `<span class="${cls}"><img src="img/avatar-example.jpg" width="600" height="600" alt="Jordan Morgan"></span>`;
+    return `<span class="${cls}"><img src="img/avatar-example.jpg" width="600" height="600" alt="Ava Carter"></span>`;
   };
 
     /* rvt-avatar: Layout is the variant (Image, No Image, Initials, in Figma order). Every size sits inline in one row, smallest first.
