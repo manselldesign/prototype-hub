@@ -18,7 +18,7 @@
     {status: 'warning', word: 'Warning', glyph: 'minus', label: 'What will your enrollment status be?', message: 'Part-time students may get less financial aid.',
       stacked: [['Full-time', {desc: '12 or more credit hours each term.'}], ['Part-time', {checked: true}], ['Online only'], ['Not sure yet']],
       inline: [['Full-time'], ['Part-time', {checked: true}], ['Online'], ['Not sure']]},
-    {status: 'danger', word: 'Error', glyph: 'exclamation', required: true, label: 'Which term are you applying for?', message: 'Pick a term to continue.',
+    {status: 'danger', word: 'Error', glyph: 'exclamation', required: true, label: 'Which term are you applying for?', helper: 'Deadlines differ by term.', message: 'Pick a term to continue.',
       stacked: [['Fall 2027'], ['Spring 2028'], ['Summer 2028', {desc: 'Summer classes start in May or June.'}], ['Not sure yet']],
       inline: [['Fall'], ['Spring'], ['Summer'], ['Not sure']]}
   ];

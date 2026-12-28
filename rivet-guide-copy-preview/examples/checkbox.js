@@ -18,7 +18,7 @@
     {status: 'warning', word: 'Warning', glyph: 'minus', label: 'Which residence halls interest you?', message: 'Briscoe fills early. Add a second choice.',
       stacked: [['Briscoe', {checked: true}], ['Forest'], ['McNutt', {desc: 'Closest to the Kelley School of Business.'}], ['Teter']],
       inline: [['Briscoe', {checked: true}], ['Forest'], ['McNutt'], ['Teter']]},
-    {status: 'danger', word: 'Error', glyph: 'exclamation', required: true, label: 'Which terms are you applying for?', message: 'Pick at least one term to continue.',
+    {status: 'danger', word: 'Error', glyph: 'exclamation', required: true, label: 'Which terms are you applying for?', helper: 'You can apply for more than one term.', message: 'Pick at least one term to continue.',
       stacked: [['Fall'], ['Spring'], ['Summer', {desc: 'Summer classes start in May or June.'}], ['Winter']],
       inline: [['Fall'], ['Spring'], ['Summer'], ['Winter']]}
   ];
