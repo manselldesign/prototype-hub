@@ -66,7 +66,7 @@ Check these before the page goes live. Each one names who owns it.
 
 Reduced motion: when the reader's device asks for less motion (`prefers-reduced-motion: reduce`), the scroll fade at the right edge appears and disappears instantly, with no transition.
 
-Disabled: none for rows, cells and action icons: leave out an action the person can't take. If a row can't be selected, leave its checkbox out.
+Disabled: none for rows, cells and action icons: leave out an action the person can't take. If a row can't be selected, leave its checkbox out. Row checkboxes keep their own Checkbox hover and focus looks (see [States](#states) in Foundations).
 
 Empty and loading, for tables filled by data: the header row always stays. Zero rows: an [Empty state](#empty-state) under the header, across all columns, with a next step like "Clear filters". Loading: a Large [Loading indicator](#loading-indicator) (48px), centered where the rows go.
 
@@ -81,7 +81,7 @@ Empty and loading, for tables filled by data: the header row always stays. Zero 
 | Element | Desktop Normal | Mobile Normal | Compact (both devices) |
 | --- | --- | --- | --- |
 | Header cell padding | `spacing/16` (16px) top and bottom, `spacing/20` (20px) left and right | `spacing/16` (16px) top and bottom, `spacing/20` (20px) left and right | `spacing/8` (8px) top and bottom, `spacing/12` (12px) left and right |
-| Header label | `tag/md/regular` (14 / 20px) | `tag/md/regular` (14 / 20px) | `tag/sm/regular` (12 / 16px) |
+| Header label | `tag/md/regular` (14 / 20px) | `tag/md/regular` (14 / 20px) | `tag/md/regular` (14 / 20px) |
 | Body cell padding | `spacing/24` (24px) top and bottom, `spacing/20` (20px) left and right | `spacing/20` (20px) top and bottom, `spacing/20` (20px) left and right | `spacing/8` (8px) top and bottom, `spacing/12` (12px) left and right |
 | Gap inside a cell | `spacing/12` (12px) | `spacing/12` (12px) | `spacing/12` (12px) |
 | Main item text (first column) | `body/sm/strong` (16 / 24px), `text/strong` | `body/xs/strong` (14 / 20px), `text/strong` | `body/xs/strong` (14 / 20px), `text/strong` |

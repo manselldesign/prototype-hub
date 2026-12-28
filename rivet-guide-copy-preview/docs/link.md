@@ -111,7 +111,7 @@ Buttons that act on the current page are a separate component, `rvt-button`. See
 
 ### Size (Default and Icon only)
 
-| Element | Large (48px) | Medium (40px) | Small (32px) | Extra-small (24px) |
+| Element | Large (48px) | Medium (40px) | Small (32px) | X-small (24px) |
 | --- | --- | --- | --- | --- |
 | Height | `component/button/height-large` (48px) | `component/button/height-medium` (40px) | `component/button/height-small` (32px) | `component/button/height-x-small` (24px) |
 | Padding left/right (Strong, Normal) | `spacing/16` | `spacing/16` | `spacing/12` | `spacing/8` |
@@ -119,9 +119,9 @@ Buttons that act on the current page are a separate component, `rvt-button`. See
 | Corner radius | 0 | 0 | 0 | 0 |
 | Label | `action/lg/strong` (16 / 24px) | `action/lg/strong` (16 / 24px) | `action/sm/strong` (14 / 20px) | `action/sm/strong` (14 / 20px) |
 | Label-to-arrow gap | `spacing/8` | `spacing/8` | `spacing/8` | `spacing/4` |
-| Arrow icon | 16px, after label | 16px, after label | 12px, after label (`rvt-arrow-*-12`) | 12px, after label (`rvt-arrow-*-12`) |
+| Arrow icon | `size/icon/md` (16px), after label | `size/icon/md` (16px), after label | `size/icon/sm` (12px), after label (`rvt-arrow-*-12`) | `size/icon/sm` (12px), after label (`rvt-arrow-*-12`) |
 | Icon only (square) | `component/button/height-large` (48 × 48px) | `component/button/height-medium` (40 × 40px) | `component/button/height-small` (32 × 32px) | `component/button/height-x-small` (24 × 24px) |
-| Icon only, icon size | 16px, centered | 16px, centered | 16px, centered | 12px, centered |
+| Icon only, icon size | `size/icon/md` (16px), centered | `size/icon/md` (16px), centered | `size/icon/md` (16px), centered | `size/icon/sm` (12px), centered |
 
 ### Color by style
 
@@ -162,5 +162,5 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Side padding, Large / Medium** | 18px / 14px (padding + 1px border) | 16px (`spacing/16`) at both | Same fix as Button |
-| **Arrow icon, Small and Extra-small** | 16px | 12px (rvt-arrow-right-12) | Use 12px icons at Small and Extra-small |
+| **Arrow icon, Small and X-small** | 16px | 12px (rvt-arrow-right-12) | Use 12px icons at Small and X-small |
 | **Social links** | Email, Bluesky, Facebook, Instagram, LinkedIn, YouTube, X | Platform icons: Email, Bluesky, YouTube, X, LinkedIn, Instagram, Facebook | None (same set) |

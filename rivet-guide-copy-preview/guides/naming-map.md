@@ -1,6 +1,6 @@
 # Naming map
 
-Checked 12/24/26 against the Figma library and `@rivet-iu/core` 3.0.0-alpha.13.
+Checked 12/28/26 against the published Figma library and `@rivet-iu/core` 3.0.0-alpha.13.
 
 ## How to read it
 
@@ -241,6 +241,8 @@ Code: `rvt-header` (v2, classes today). [Header page](#header)
 | Figma property | Options | Code | Status |
 | --- | --- | --- | --- |
 | Type | Default, App | `type="app"` | Proposed |
+| Nav item: Selected | False, True | Native: `aria-current="true"` on the link to the current section | No attribute |
+| Nav item: Label, Label (hover), Label (selected) | text | One link text in code. Figma keeps one per look: regular, hover, bold current section | No attribute |
 
 ### Hero – Callout
 
@@ -302,10 +304,10 @@ Code: `<rvt-link>` (v3). [Link page](#link)
 
 | Figma property | Options | Code | Status |
 | --- | --- | --- | --- |
-| Type | Link, Social | `type`: Link is `action`, Social is `social`. Code also has `skip` | Values differ |
+| Type | Social, Link | `type`: Link is `action`, Social is `social`. Code also has `skip` | Values differ |
 | Tone | Strong, Normal, Subtle | `tone`. Code allows it only with `type="action"` | Matches |
 | Size | Large, Medium, Small, X-small | `size`. Code has `x-large`, `large`, `medium`, `small`; no `x-small` | Values differ |
-| Layout | Default, Icon only | Icon only: an `<rvt-icon>` plus an `<rvt-sr-only>` label | No attribute |
+| Layout | Icon only, Default | Icon only: an `<rvt-icon>` plus an `<rvt-sr-only>` label | No attribute |
 | Link type | Internal, In-page, External | The `href` sets the arrow: `#id` is in-page, another site is external | To decide |
 | Platform | Email, Link, Bluesky, YouTube, X, LinkedIn, Instagram, Facebook, None | `name` on the icon: `<rvt-icon name="bluesky">` | Proposed |
 | (none) | Full width | `trait="stretch"` | Code only |
@@ -317,8 +319,8 @@ Code: `rvt-list` (v2, classes today). [List page](#list)
 | Figma property | Options | Code | Status |
 | --- | --- | --- | --- |
 | Type | Default, Alert | `type="alert"` | Proposed |
-| Size | X-small, Small, Medium | `size` | Proposed |
-| List type | Unordered, Ordered, Definition, Inline, Plain | Native `<ul>`, `<ol>`, `<dl>`. Inline and Plain need a name | To decide |
+| Size | Medium, Small, X-small | `size` | Proposed |
+| List type | Unordered, Ordered, Inline, Definition, Plain | Native `<ul>`, `<ol>`, `<dl>`. Inline and Plain need a name | To decide |
 
 ### List hub
 
@@ -336,7 +338,7 @@ Code: `<rvt-loader>` (v3). [Loading indicator page](#loading-indicator)
 
 | Figma property | Options | Code | Status |
 | --- | --- | --- | --- |
-| Size | X-small, Large, X-large | `size`. Code has 7 short keys, `xxs` to `xxl` | Values differ |
+| Size | X-large, Large, X-small | `size`. Code has 7 short keys, `xxs` to `xxl` | Values differ |
 | Motion | Default, Reduced | CSS: `prefers-reduced-motion` | No attribute |
 
 ### Quote
@@ -474,4 +476,4 @@ Code: `rvt-timeline` (v2, classes today). [Timeline page](#timeline)
 | [Hero – Feature](#hero-feature) | `rvt-hero` (v2) |
 | [Pagination](#pagination) | `<rvt-pagination>` (v3). Native `aria-current="page"` and `rel`: `first`, `prev`, `next`, `last` |
 | [Series nav](#series-nav) | `<rvt-series-nav>` (v3). Native `rel`: `prev`, `next` |
-| [Sidenav – Drilldown](#sidenav-drilldown) | `rvt-drilldown` (v2) |
+| [Sidenav – Drilldown](#sidenav-drilldown) | `rvt-drilldown` (v2). Native `aria-current="page"` on the current item. The item's Label, Label (hover/focus) and Label (selected) are one text in code |

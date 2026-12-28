@@ -36,7 +36,7 @@ Sizes match buttons and form fields by height: a Medium switch lines up with a M
 - **Disabled:** Only when the setting can't change, and say why in the helper text, like "IU Notify alerts are required"
 
 ## Optional parts
-- **Label:** The setting's name, above the switch. Keep it on
+- **Label:** The setting's name, above the switch. Keep it on. Hide it only when a table column or nearby heading already names the setting, and give the switch an `aria-label`
 - **Helper text:** Only when readers need more, like what turning it on does or why it can't change
 
 ## Writing tips
@@ -93,9 +93,9 @@ Long text: the label and helper text wrap onto more lines and are never cut off.
 | Helper text to track | `spacing/4` (4px) | Same | Same |
 | Track | 80 × 40px, height `component/button/height-medium`; `spacing/4` padding all sides (4px) | 68 × 32px, height `component/button/height-small`; `spacing/4` padding all sides (4px) | 56 × 24px, height `component/button/height-x-small`; `spacing/4` padding all sides (4px) |
 | Knob | 32 × 32px | 24 × 24px | 16 × 16px |
-| Icon | 16px `rvt-close` / `rvt-check` | 16px `rvt-close` / `rvt-check` | 12px `rvt-close-12` / `rvt-check-12` |
+| Icon | `size/icon/md` (16px) `rvt-close` / `rvt-check` | `size/icon/md` (16px) `rvt-close` / `rvt-check` | `size/icon/sm` (12px) `rvt-close-12` / `rvt-check-12` |
 | Knob to word | `spacing/4` (4px) | Same | Same |
-| On/Off word | `heading/2xs/strong` (12 / 16px, weight 700, width 110% `font/width/semi-expanded`, heading axes), centered | Same | Same |
+| On/Off word | `heading/xs/strong` (14 / 20px, weight 700, width 110% `font/width/semi-expanded`, heading axes), centered | Same | Same |
 
 ### Before and after: sandbox vs. design
 
@@ -105,6 +105,6 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | --- | --- | --- | --- |
 | **Corner radius** | Pill (fully rounded track and knob) | Square, no radius | Remove the radius from the track and knob |
 | **Sizes** | Default and "Medium" examples both 78x40; Small 53x24 | Medium 80 × 40 (32px knob), Small 68 × 32 (24px knob), X-small 56 × 24 (16px knob); 4px padding (`spacing/4`) at every size | Fix Medium (renders as Large); set widths 80/68/56 |
-| **On/Off label** | 16/24 350 (14/20 at the smallest size) | `heading/2xs/strong` 12/16, 700, at every size | Smaller, bolder label |
+| **On/Off label** | 16/24 350 (14/20 at the smallest size) | `heading/xs/strong` 14/20, 700, at every size | 14/20 at every size, bolder |
 | **Knob icon** | 16px in every size, even the 24px-tall switch (18px knob) | Close (off) / check (on): 16px at Medium and Small, 12px at X-small | Use the 12px icon at X-small |
 | **On state knob** | Knob runs 4px past the track's right edge | Knob fully inside the track, 4px inset | Keep the knob 4px inside the track |

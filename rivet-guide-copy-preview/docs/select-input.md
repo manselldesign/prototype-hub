@@ -82,8 +82,8 @@ Long text: the label, helper text and status messages wrap onto more lines and a
 - **Value:** `component/input/text`
 - **Icons:** both 16px, `component/input/icon`
 - **Label:** `text/strong`, with a `text/required` asterisk
-- **Status messages:** `rvt-alert` (Inline), between the label and the helper text, `spacing/8` (8px) above and below
-- **Helper text:** `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, `spacing/4` (4px) above the field
+- **Status messages:** `rvt-alert` (Inline), right above the field, after the helper text, `spacing/8` (8px) above and below. See [Form fields](#form-fields) in Foundations
+- **Helper text:** `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`, `spacing/4` (4px) above the field (`spacing/8` above a status message)
 - **Mobile:** sizes don't change
 
 | State | Field |
@@ -96,7 +96,7 @@ Long text: the label, helper text and status messages wrap onto more lines and a
 | Element | Large | Medium | Small |
 | --- | --- | --- | --- |
 | Label | `heading/sm/strong` (16 / 20px, weight 700, width 110% `font/width/semi-expanded`, heading axes) | Same | Same |
-| Label to helper text, no status message | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/4` (4px) |
+| Label to the next part (helper text, status message or field) | `spacing/8` (8px) | `spacing/8` (8px) | `spacing/4` (4px) |
 | Field height | `component/input/height-large` (48px) | `component/input/height-medium` (40px) | `component/input/height-small` (32px) |
 | Field padding | `spacing/12` left and right (12px) | `spacing/12` left and right (12px) | `spacing/8` left and right (8px) |
 | Value text | `body/sm/regular` (16 / 24px, weight 350, width 110% `font/width/semi-expanded`) | `body/sm/regular` (16 / 24px, weight 350, width 110%) | `body/xs/regular` (14 / 20px, weight 350, width 110%) |
@@ -108,18 +108,19 @@ Long text: the label, helper text and status messages wrap onto more lines and a
 
 - **Component:** `rvt-alert` (Type Inline, Breakpoint Desktop) for every intent except Normal
 - **Width:** spans the field's full width, the same at every size
-- **Padding:** `spacing/4` (4px) on all sides. The 1px border is drawn inside, so a one-line message is 32px tall
+- **Padding:** `spacing/4` (4px) top, right and bottom; `spacing/8` (8px) on the left, so the icon clears the status bar. The border and bar are drawn inside, so a one-line message is 32px tall
+- **Status bar:** 4px on the left edge, `component/alert/bar-{status}` (the strong status color on Light, the border color on Dark and Crimson). Same as every [Alert](#alert)
 - **Icon to message:** `spacing/4` (4px) gap
-- **Message:** `body/xs/regular` (14 / 20px, weight 350, width 110% `--rvt-font-width-semi-expanded`), `text/default`
+- **Message:** `body/xs/strong` (14 / 20px, weight 600, width 110% `--rvt-font-width-semi-expanded`), `text/default`. Bold, so it stands apart from the regular-weight helper text
 - **Links:** `link/xs/regular` (14 / 20px), underlined
-- **Status icon:** 24px badge with a 12px glyph
+- **Status icon:** 16px outline icon (`size/icon/md`), no circle behind it, centered in a 24 × 24px slot
 
 | Element | Info | Success | Warning | Danger |
 | --- | --- | --- | --- | --- |
 | Background | `background/info-subtle` | `background/success-subtle` | `background/warning-subtle` | `background/danger-subtle` |
 | Border | 1px `border/info` | 1px `border/success` | 1px `border/warning` | 1px `border/danger` |
-| Icon badge | `background/info-strong` | `background/success-strong`, `border/success-fixed` outline | `background/warning-strong` | `background/danger-strong` |
-| Icon glyph | `icon-color/on-status-strong` | `icon-color/on-status-strong` | `icon-color/on-warning-strong` | `icon-color/on-status-strong` |
+| Icon | `rvt-info-circle` | `rvt-check-circle` | `rvt-minus-circle` | `rvt-exclamation-circle` |
+| Icon color | `icon-color/info` | `icon-color/success` | `icon-color/warning` (charcoal on Light) | `icon-color/danger` |
 | Close button | 12px, `icon-color/strong`, hover `component/button/form-text-hover` | 12px, `icon-color/strong`, hover `component/button/form-text-hover` | None | None |
 
 ### Before and after: sandbox vs. design
@@ -129,4 +130,4 @@ Checked against the [sandbox build](https://kind-glacier-097b57a10.7.azurestatic
 | Element | Before (sandbox build) | After (design spec) | What to change |
 | --- | --- | --- | --- |
 | **Label** | 14/20, 600 | `heading/sm/strong` 16/20, 700 | Same as Text input |
-| **Status message, Medium/Small sizes, helper** | Not shown | Alert above, Large/Medium/Small 48/40/32, helper 14/20 | Same as Text input |
+| **Status message, Medium/Small sizes, helper** | Not shown | Alert right above the field, after the helper text; Large/Medium/Small 48/40/32; helper 14/20 | Same as Text input |

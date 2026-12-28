@@ -32,7 +32,7 @@ Sizes 16px and under never change. Larger text shrinks so it fits a narrow scree
 | --- | --- | --- |
 | Body | Drops one step | 18 → 16, 20 → 18, 29 → 26 |
 | Heading | Settles at 20–23px | 36 → 23, 26 → 23, 23 → 20 |
-| Display and editorial | Shrinks the most, to about 55% of the desktop size; nothing is larger than 36px. `editorial/md` (29px) stays 29 | 68 → 36, 54 → 29, 48 → 29, 42 → 23, 29 → 23, 26 → 20, 23 → 20 |
+| Display and editorial | Shrinks the most, to about 55% of the desktop size; nothing is larger than 36px. `editorial/md/strong` (29px) stays 29 | 68 → 36, 54 → 29, 48 → 29, 42 → 23, 29 → 23, 26 → 20, 23 → 20 |
 | Action, tag, small text | Stays the same, except `action/xl/strong` (20 → 18). `action/xl/strong-fixed` stays 20 | 16 → 16, 14 → 14 |
 
 ## Fonts
@@ -78,13 +78,15 @@ Weight, width, slant and optical size are variables (`font/weight/*`, `font/widt
 | Group | Sizes | Rationale |
 | --- | --- | --- |
 | Display | 23–68 | For hero and marketing moments. Sizes run `2xl` (68 / 68px, Hero – Statement only), `xl` (54 / 56px, every other page hero), `lg` (48 / 52px), `md` (42 / 48px, section headings), `sm`, `xs`, `2xs` (23 / 28px, the smallest, for card titles). Tight leading so big lines hold together. `caps` is a slanted, extra-heavy accent |
-| Heading | 12–36 | Builds the page structure. Bold and slightly wide so headings stay distinct from body text at every size |
-| Body | 12–29 | For reading. Regular, strong and italic share the same size and line height, so adding emphasis never shifts the layout |
+| Heading | 14–36 | Builds the page structure. Bold and slightly wide so headings stay distinct from body text at every size |
+| Body | 14–29 | For reading. Regular, strong and italic share the same size and line height, so adding emphasis never shifts the layout |
 | Action | 14–20 | For buttons and controls. Semibold signals "you can click this." `strong-fixed` has tighter leading for compact controls |
 | Tag | 12–16 | Mono with added letter spacing (0.5px, 2px for caps) for badges, labels and metadata. Same line heights as body text at each size (12/16, 14/20, 16/24) Rule: tags are only for eyebrows, badges and metadata (dates, categories, notes). Descriptive text, like a stat's description, uses a heading or body style. Eyebrow to title: a 12px eyebrow (`tag/sm/caps`) sits `spacing/4` (4px) above its title; a 14px eyebrow (`tag/md/caps`, heroes and Text essay) sits `spacing/8` (8px) above. Same on Desktop and Mobile |
 | Editorial | 23–54 | Serif voice for storytelling: quotes, pull quotes and feature intros |
 | Link | 14–18, plus `serif-xl` (54) | Same size, line height and width as body text, so inline links sit cleanly inside a paragraph. `link/serif-xl/strong` matches `editorial/xl/strong` for links inside large editorial intros |
 | Component | Varies | One-off styles tied to a single component, like avatar initials, lockups, stat numbers and the required marker. They size to the component, not the scale |
+
+**12px is only for tags.** Eyebrows and metadata, like card tags and dates, use the 12px tag styles. Everything else people read uses 14px or larger: labels inside app components (like the Switch's On/Off word or a table header), captions and tooltips.
 
 ## Spacing
 
@@ -276,8 +278,8 @@ Wide things fill the content width. Text stops at a cap so it stays easy to read
 | --- | --- | --- |
 | Full width | none (`width: 100%`) | Heroes, image hubs, card rows and grids, stat groups, the quote band, card grids, section intros |
 | Text column | `920px` (`layout/text-width`) | Text blocks, tables, list hubs, the contact card, and cards that sit with text |
-| Reading width | `var(--rvt-layout-reading-width)` (800px) | Paragraphs in `body/base` (18px) and `body/sm` (16px) |
-| Reading width, small | `var(--rvt-layout-reading-width-sm)` (640px) | Paragraphs in `body/xs` (14px), and the form column |
+| Reading width | `var(--rvt-layout-reading-width)` (800px) | Paragraphs in the 18px and 16px body styles (`body/base/regular`, `body/sm/regular` and their strong and italic versions) |
+| Reading width, small | `var(--rvt-layout-reading-width-sm)` (640px) | Paragraphs in the 14px body styles (`body/xs/regular` and its strong and italic versions), and the form column |
 | Forms | `640px` on the form column | Form controls and their alerts are `width: 100%` of the column |
 
 ```css
@@ -345,6 +347,11 @@ When the theme changes between two sections, each side gets `layout/section-edge
 - Check text and borders against WCAG 2.1 AA in all three themes
 - In Figma, the theme is a variable mode set on the section frame or instance, never a "Color" option inside a component
 
+## States
+
+- **Inside another component:** a component placed in another one keeps its own hover, focus, active and disabled looks, exactly as on its own page. The outer component never restyles them. The buttons in a Dialog are Buttons, the buttons in a Timeline or Text essay are Links, and the cards in a Card grid keep each card's own hover. Each page's "States:" or "Disabled:" line names what it holds.
+- **Everything else:** disabled, read-only, empty and loading, and long text are on each component page. The full list is in `handoff/component-api.json` (`sharedRules.states`).
+
 ## Motion
 
 Motion: talk to the IU accessibility team before building it. Until then, build without it. Every component works and looks finished with no motion. Each component page says what moves; the rules below apply to every page that points here.
@@ -398,6 +405,16 @@ The dochub examples use these numbers.
 
 ## Form fields
 
+### Order
+
+Every field stacks the same way, top to bottom: label, helper text, status message, then the field. In checkbox and radio groups, the status message sits right above the options.
+
+- **Why:** the message sits next to the answer it's about, so people see it as they reach the field. Screen readers hear the parts in the same order: point `aria-describedby` at the helper text first, then the message
+- **Spacing:** label to the next part `spacing/8` (`spacing/4` on Small fields). Helper text to the field `spacing/4`. A status message gets `spacing/8` above and below
+- **Hidden parts leave no gap:** with no helper text, the message comes right after the label. With no message, the helper text sits `spacing/4` above the field
+
+Applies to text input, textarea, select input, checkbox and radio. Input group, file input and switch have no status message.
+
 ### Width
 
 The whole field fills its container (`width: 100%`), and the page layout's form column sets the width, up to 640px. The label, helper text and status message fill that width, so every field in a form lines up on both edges.
@@ -416,6 +433,12 @@ Rivet has no read-only field. When someone can see a value but not change it, sh
 - **Code:** don't use the `readonly` attribute on Rivet fields. It still looks and reads like a field people can change
 
 Applies to text input, textarea, select input, input group, file input, checkbox, radio and switch.
+
+### Theme
+
+Put forms in Light or Dark sections. Never use the Crimson theme for a section that holds a form. On crimson, fields turn into cream outlines and status messages lose their colors, and a form is where people most need the clearest surface.
+
+Applies to every form field, on its own or in a form. The rest of the theme rules are under Theming, above.
 
 ## Using these in code
 Each text style is one shorthand token: `--rvt-font-` plus the style name, with `/` turned into `-`. For example, `body/base/regular` becomes `--rvt-font-body-base-regular`. The shorthand sets weight, size, line height and family, and switches to the mobile values on its own.
@@ -476,7 +499,7 @@ The tokens are built in three tiers. Each tier answers a different question, and
 
 | Group | Meaning | Modifiers |
 | --- | --- | --- |
-| `text/…` | Color of words | `default` body copy; `strong` headings and labels; `inverse` on dark or brand fills; `link`, `link-subtle` and `link-strong` the three link weights; `brand` identity crimson (white in the dark themes); `accent` interactive crimson (cream in the dark themes); `required` asterisks; `info`, `success`, `warning`, `danger` status copy |
+| `text/…` | Color of words | `default` body copy; `strong` headings and labels; `inverse` on dark or brand fills; `brand` identity crimson (white in the dark themes); `accent` interactive crimson (cream in the dark themes), also the default link color; `link-subtle` and `link-strong` the other two link weights; `required` asterisks; `info`, `success`, `warning`, `danger` status copy |
 | `icon/…` | Same roles as text, for glyphs | Mirrors `text`, so an icon beside a label always matches it |
 | `background/…` | Fills behind content | `default` the page; `tint` grouped areas; `strong` hover fills; `raised` cards with a shadow; `muted` the quiet dark surface; `brand` crimson fill; `inverse` dark on light, light on dark; `<status>-subtle`, `-container` and `-strong` the three strengths of each status fill |
 | `border/…` | Lines and rules | `default` dividers; `strong` inputs and emphasis; `accent` interactive outlines; `accent-strong` hover borders and, through `focus/ring-color`, the keyboard focus ring; `outline-fixed` the white 1px outline around badges, switches and filled Steps circles (same in every theme); `brand` decorative crimson rules; `on-brand` lines on crimson fills; status borders |
