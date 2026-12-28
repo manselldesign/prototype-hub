@@ -72,6 +72,3 @@
 .rvt-table__state .rvt-empty-state{outline-offset:-2px}
 .rvt-table__loading{display:flex;justify-content:center;padding:var(--rvt-spacing-responsive-2xl) var(--rvt-spacing-24)}
 
-
-/* PREVIEW ONLY (not on the dochub): dashed outline shows each 24x24 tap area */
-.rvt-table__action::before{outline:1px dashed #0a7cff}
