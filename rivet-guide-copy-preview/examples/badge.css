@@ -5,8 +5,7 @@
    Intent: Normal, Info, Success, Warning, Danger. Tone: Strong (solid fill) or Normal (tint + 1px border). Layout: Default (icon + label) or Icon Only.
    24px tall, border-radius/full. Default layout hugs its label: spacing/12 sides, spacing/4 icon-to-label gap. Icon Only is a fixed 24 x 24 circle, 12px icon centered.
    The Normal-tone 1px border is drawn inside (inset box-shadow) so it adds nothing to the 24px height; every badge also gets the 1px border/outline-fixed outside.
-   Label: heading/xs/strong (14 / 20px, weight 700, width 110%, heading axes). The Normal Strong badge follows the theme, so it is always the opposite of what it sits on: dark + white text in Light,
-   white + dark text in Dark, white + crimson text in Crimson (component/badge/normal-strong-background / -foreground). Every other badge looks the same in every theme. */
+   Label: heading/xs/strong (14 / 20px, weight 700, width 110%, heading axes). Badge tokens are the same in Light, Dark and Crimson. */
 .rvt-badge-rows{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rvt-spacing-24)}
 /* Badges in a row sit spacing/16 apart and wrap on narrow screens (rows stay spacing/24 apart). */
 .rvt-badge-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rvt-spacing-24) var(--rvt-spacing-16);margin:0}

@@ -70,11 +70,11 @@ Long text: the text stays on one line and the badge grows wider. It wraps only w
 
 ### Color
 
-The Normal Strong badge follows the theme, so it is always the opposite of what it sits on: dark with white text in Light, white with dark text in Dark, white with crimson text in Crimson. The other badges look the same in every theme, so a status color always means the same thing. Inside a Feature card the badge flips with the card instead (see Feature card). Every badge has a 1px white outline outside it (`border/outline-fixed`).
+Badges look the same in Light, Dark and Crimson, including badges inside other components, like the Featured badge on a card. Every badge has a 1px white outline outside it (`border/outline-fixed`), so it stands out on dark and crimson backgrounds.
 
 | Intent | Tone | Background | Border | Label and icon |
 | --- | --- | --- | --- | --- |
-| Normal | Strong | `component/badge/normal-strong-background` (Light `color/base/main`, Dark and Crimson `color/base/ultra-light`) | none | `component/badge/normal-strong-foreground` (Light `color/base/ultra-light`, Dark `color/base/main`, Crimson `color/brand/main`) |
+| Normal | Strong | `component/badge/normal-strong-background` | none | `component/badge/normal-strong-foreground` |
 | Normal | Normal | `component/badge/normal-background` | `component/badge/normal-border` | `component/badge/normal-foreground` |
 | Info | Strong | `component/badge/info-strong-background` | none | `component/badge/info-strong-foreground` |
 | Info | Normal | `component/badge/info-background` | `component/badge/info-border` | `component/badge/info-foreground` |
