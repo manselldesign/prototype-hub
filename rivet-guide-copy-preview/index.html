@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,YTAS,YTLC@8..144,-10..0,25..151,100..1000,649..854,416..570&family=Roboto+Mono:wght@100..700&family=Crimson+Pro:wght@200..900&display=swap">
 <!-- Rivet 3 tokens (generated from Figma). Component examples on detail pages are built only from these --rvt- tokens.
      The page theme sets .rvt-theme-light / -dark / -crimson on <html>, so every --rvt- semantic token follows the page theme. -->
-<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-28-bar">
+<link rel="stylesheet" href="generated/rivet-tokens.css?v=2026-12-28-badge-theme">
 <link rel="stylesheet" href="generated/rivet-tokens-fluid.css?v=2026-12-26-table"><!-- Smooth scaling: responsive tokens glide from Mobile (375px) to Desktop (1024px). Made by _setup/smooth-scaling.py from rivet-tokens.css. -->
 <style>
 /* Layout: rvt-hero-callout (Dark mode) on every page, then one reading column.
@@ -235,12 +235,12 @@ button.btn{font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;a
 .prose .cms-sub{display:block;padding-left:var(--rvt-spacing-8)} /* sub-field rows (↳) in the CMS setup tables, 8px in */
 
 /* ---------- rvt-badge, Strong (list hub badge slot) ----------
-   Normal = background/inverse + text/inverse; status styles use background/<status>-strong. SemiBold 14/20, 12px side padding, 4px gap. */
+   Normal = component/badge/normal-strong-background + -foreground (follows the theme); status styles use background/<status>-strong. SemiBold 14/20, 12px side padding, 4px gap. */
 .badge{display:inline-flex;align-items:center;gap:var(--rvt-spacing-4);height:24px;padding:0 var(--rvt-spacing-12);border-radius:var(--rvt-border-radius-full);
   background:var(--rvt-component-badge-normal-strong-background);color:var(--rvt-component-badge-normal-strong-foreground);font-size:var(--rvt-type-size-14);line-height:var(--rvt-type-line-height-20);font-weight:var(--w-bold);white-space:nowrap;
   /* border/outline-fixed (was component/badge/ring, then border/outline-fixed; renamed 2026-12-23): 1px white outline outside badges, the jump-to-top button and filled Steps circles, same in Light, Dark and Crimson */
   box-shadow:0 0 0 var(--rvt-border-width-thin) var(--rvt-border-outline-fixed)}
-/* rvt-badge Strong colors are fixed across themes: component/badge/<status>-strong-background / -text / -icon */
+/* rvt-badge Strong colors: Normal follows the theme (dark in Light, white in Dark and Crimson); Info, Success, Warning, Danger are fixed across themes: component/badge/<intent>-strong-background / -foreground */
 .badge svg{width:var(--rvt-size-icon-sm);height:var(--rvt-size-icon-sm);fill:currentColor;flex:none}
 /* rvt-badge Layout=Icon Only: 24 x 24 fixed, border-radius/circle, 12px icon centered; status read out by screen readers */
 .badge{width:24px;padding:0;justify-content:center}
@@ -785,7 +785,7 @@ body.is-frame .site-header__builder{display:none}
 .rvt-select__icon svg{display:block;width:var(--rvt-size-icon-md);height:var(--rvt-size-icon-md);fill:currentColor}
 
 </style>
-<link rel="stylesheet" href="examples/badge.css?v=2026-12-27b">
+<link rel="stylesheet" href="examples/badge.css?v=2026-12-28-badge-theme">
 <link rel="stylesheet" href="examples/avatar.css?v=2026-12-27b">
 <link rel="stylesheet" href="examples/button.css?v=2026-12-27e">
 <link rel="stylesheet" href="examples/link.css?v=2026-12-27e">

@@ -534,8 +534,8 @@
 	--rvt-component-badge-normal-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-badge-normal-border: var(--rvt-border-brand);
 	--rvt-component-badge-normal-foreground: var(--rvt-color-brand-main);
-	--rvt-component-badge-normal-strong-background: var(--rvt-color-base-main);
-	--rvt-component-badge-normal-strong-foreground: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-normal-strong-background: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-normal-strong-foreground: var(--rvt-color-base-main);
 	--rvt-component-badge-info-background: var(--rvt-color-info-background);
 	--rvt-component-badge-info-border: var(--rvt-border-info);
 	--rvt-component-badge-info-foreground: var(--rvt-text-info-fixed);
@@ -700,8 +700,8 @@
 	--rvt-component-badge-normal-background: var(--rvt-color-brand-extra-light);
 	--rvt-component-badge-normal-border: var(--rvt-border-brand);
 	--rvt-component-badge-normal-foreground: var(--rvt-color-brand-main);
-	--rvt-component-badge-normal-strong-background: var(--rvt-color-base-main);
-	--rvt-component-badge-normal-strong-foreground: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-normal-strong-background: var(--rvt-color-base-ultra-light);
+	--rvt-component-badge-normal-strong-foreground: var(--rvt-color-brand-main);
 	--rvt-component-badge-info-background: var(--rvt-color-info-background);
 	--rvt-component-badge-info-border: var(--rvt-border-info);
 	--rvt-component-badge-info-foreground: var(--rvt-text-info-fixed);
