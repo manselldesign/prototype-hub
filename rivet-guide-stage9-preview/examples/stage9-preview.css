@@ -1,11 +1,9 @@
 /* Stage 9 preview only (never copied to the live dochub as is).
-   9.11: a field in Danger status gets a 1px danger border instead of component/input/border.
-   New alias component/input/border-danger: Light border/danger-fixed, Dark + Crimson border/danger (the pair component/alert/bar-danger uses). No new colors. */
-:is(:root,.rvt-theme-light){--rvt-component-input-border-danger:var(--rvt-border-danger-fixed)}
-.rvt-theme-dark,.rvt-theme-crimson{--rvt-component-input-border-danger:var(--rvt-border-danger)}
-.rvt-text-input:has(.rvt-alert--danger) .rvt-text-input__field,
-.rvt-textarea:has(.rvt-alert--danger) .rvt-textarea__input{box-shadow:inset 0 0 0 var(--rvt-border-width-thin) var(--rvt-component-input-border-danger)}
-.rvt-select-input:has(.rvt-alert--danger) .rvt-select__input{border-color:var(--rvt-component-input-border-danger)}
-/* Checkbox and radio: the unchecked boxes and rings in a Danger group (checked ones keep their brand fill). Shown so Jenn can say yes or no. */
-.rvt-checkbox:has(.rvt-alert--danger) .rvt-checkbox__input:not(:checked),
-.rvt-radio-input:has(.rvt-alert--danger) .rvt-radio__input:not(:checked){border-color:var(--rvt-component-input-border-danger)}
+   9.9: tag styles (regular + caps, sm / md / lg) 350 -> 375 with a new font/weight/375. Body styles stay 350. Strong tags stay 600. */
+:root{--rvt-font-weight-375:375;
+  --rvt-font-tag-lg-caps:var(--rvt-font-weight-375) var(--rvt-type-size-16)/var(--rvt-type-line-height-24) var(--rvt-font-family-mono);
+  --rvt-font-tag-lg-regular:var(--rvt-font-weight-375) var(--rvt-type-size-16)/var(--rvt-type-line-height-24) var(--rvt-font-family-mono);
+  --rvt-font-tag-md-caps:var(--rvt-font-weight-375) var(--rvt-type-size-14)/var(--rvt-type-line-height-20) var(--rvt-font-family-mono);
+  --rvt-font-tag-md-regular:var(--rvt-font-weight-375) var(--rvt-type-size-14)/var(--rvt-type-line-height-20) var(--rvt-font-family-mono);
+  --rvt-font-tag-sm-caps:var(--rvt-font-weight-375) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-mono);
+  --rvt-font-tag-sm-regular:var(--rvt-font-weight-375) var(--rvt-type-size-12)/var(--rvt-type-line-height-16) var(--rvt-font-family-mono)}
